@@ -10,6 +10,9 @@
     "tsBuildInfoFile": "../../node_modules/.tmp/vision-design-system-app.tsbuildinfo",
     "types": [
       "vite/client"
-    ]
+    ],
+    "paths": {
+      "vision-design-system": ["./src/index.ts"]
+    }
   }
 }
