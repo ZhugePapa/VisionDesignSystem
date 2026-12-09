@@ -1,0 +1,3 @@
+import { createIconComponent } from '../../createIconComponent'
+
+export const Contrast02Icon = /* @__PURE__ */ createIconComponent("contrast-02", "Contrast02Icon", [["path",{"d":"M7.99992 14.6666C11.6818 14.6666 14.6666 11.6818 14.6666 7.99992C14.6666 4.31802 11.6818 1.33325 7.99992 1.33325C4.31802 1.33325 1.33325 4.31802 1.33325 7.99992C1.33325 11.6818 4.31802 14.6666 7.99992 14.6666Z","stroke":"currentColor","stroke-linecap":"round","stroke-linejoin":"round"}],["path",{"d":"M7.99992 12.3333C10.3932 12.3333 12.3333 10.3932 12.3333 7.99992C12.3333 5.60668 10.3932 3.66659 7.99992 3.66659V12.3333Z","stroke":"currentColor","stroke-linecap":"round","stroke-linejoin":"round"}]])

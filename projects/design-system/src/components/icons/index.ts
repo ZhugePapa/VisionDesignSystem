@@ -1,0 +1,5 @@
+export { default as Icon } from './Icon.vue'
+export type { IconComponentProps, IconSvgElementTag, IconSvgNode } from './createIconComponent'
+export { iconNames } from './generated/names.generated'
+export type { IconName } from './generated/names.generated'
+export * from './generated/components.generated'

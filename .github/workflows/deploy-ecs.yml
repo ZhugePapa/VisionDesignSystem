@@ -46,12 +46,14 @@ jobs:
 
       - name: Package release
         run: |
-          tar -czf vision-release.tgz \
-            dist/docs \
-            server \
-            node_modules \
-            package.json \
-            package-lock.json
+          set -euo pipefail
+          release_dir="$(mktemp -d)"
+          trap 'rm -rf "${release_dir}"' EXIT
+          cp -R dist/docs "${release_dir}/dist"
+          cp -R projects/ai-chat/server "${release_dir}/server"
+          cp -R node_modules "${release_dir}/node_modules"
+          cp package.json package-lock.json "${release_dir}/"
+          tar -czf vision-release.tgz -C "${release_dir}" dist server node_modules package.json package-lock.json
 
       - name: Configure SSH
         env:
@@ -84,7 +86,7 @@ jobs:
           scp \
             -P "${ECS_PORT}" \
             vision-release.tgz \
-            deploy/deploy-release.sh \
+            projects/ai-chat/deploy/deploy-release.sh \
             "${ECS_USER}@${ECS_HOST}:/tmp/"
 
       - name: Activate release

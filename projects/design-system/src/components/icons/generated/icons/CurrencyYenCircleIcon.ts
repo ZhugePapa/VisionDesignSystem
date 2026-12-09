@@ -1,0 +1,3 @@
+import { createIconComponent } from '../../createIconComponent'
+
+export const CurrencyYenCircleIcon = /* @__PURE__ */ createIconComponent("currency-yen-circle", "CurrencyYenCircleIcon", [["path",{"d":"M7.99999 11.9999V7.99992M7.99999 7.99992L10.6667 4.66659M7.99999 7.99992L5.33333 4.66659M10.6667 7.99992H5.33333M10.3333 9.99992H5.66666M14.6667 7.99992C14.6667 11.6818 11.6819 14.6666 7.99999 14.6666C4.3181 14.6666 1.33333 11.6818 1.33333 7.99992C1.33333 4.31802 4.3181 1.33325 7.99999 1.33325C11.6819 1.33325 14.6667 4.31802 14.6667 7.99992Z","stroke":"currentColor","stroke-linecap":"round","stroke-linejoin":"round"}]])

@@ -1,0 +1,121 @@
+.vision-theme {
+  color: var(--color-text-primary);
+  background: var(--color-bg-canvas);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-text-md-size);
+  line-height: var(--font-text-md-line-height);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.vision-theme,
+.vision-theme *,
+.vision-theme *::before,
+.vision-theme *::after {
+  box-sizing: border-box;
+}
+
+.vision-theme button,
+.vision-theme input,
+.vision-theme select,
+.vision-theme textarea {
+  font: inherit;
+}
+
+.vision-theme code,
+.vision-theme pre {
+  font-family: var(--font-family-mono);
+  font-variant-ligatures: none;
+}
+
+/* 跨组件与局部主题一致的滚动条样式（低特异性 :where 避免覆盖组件显式 hide-scrollbar） */
+@supports not selector(::-webkit-scrollbar) {
+  :where(.vision-theme, [data-theme="light"], [data-theme="dark"]),
+  :where(.vision-theme, [data-theme="light"], [data-theme="dark"]) :where(*) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar-track);
+  }
+}
+
+:where(.vision-theme, [data-theme="light"], [data-theme="dark"])::-webkit-scrollbar,
+:where(.vision-theme, [data-theme="light"], [data-theme="dark"]) :where(*)::-webkit-scrollbar {
+  inline-size: 10px;
+  block-size: 10px;
+}
+
+:where(.vision-theme, [data-theme="light"], [data-theme="dark"])::-webkit-scrollbar-track,
+:where(.vision-theme, [data-theme="light"], [data-theme="dark"]) :where(*)::-webkit-scrollbar-track,
+:where(.vision-theme, [data-theme="light"], [data-theme="dark"])::-webkit-scrollbar-corner,
+:where(.vision-theme, [data-theme="light"], [data-theme="dark"]) :where(*)::-webkit-scrollbar-corner {
+  background: var(--color-scrollbar-track, transparent);
+}
+
+:where(.vision-theme, [data-theme="light"], [data-theme="dark"])::-webkit-scrollbar-thumb,
+:where(.vision-theme, [data-theme="light"], [data-theme="dark"]) :where(*)::-webkit-scrollbar-thumb {
+  min-block-size: 24px;
+  min-inline-size: 24px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-full);
+  background: var(--color-scrollbar-thumb);
+  background-clip: padding-box;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :where(.vision-theme, [data-theme="light"], [data-theme="dark"])::-webkit-scrollbar-thumb:hover,
+  :where(.vision-theme, [data-theme="light"], [data-theme="dark"]) :where(*)::-webkit-scrollbar-thumb:hover {
+    background: var(--color-scrollbar-thumb-hover);
+    background-clip: padding-box;
+  }
+}
+
+.vision-theme :focus:not(:focus-visible),
+.vision-theme :is(
+  input:not([type="button"], [type="checkbox"], [type="color"], [type="file"], [type="image"], [type="radio"], [type="range"], [type="reset"], [type="submit"]),
+  textarea,
+  [contenteditable]:not([contenteditable="false"]),
+  [role="menuitem"],
+  [role="menuitemcheckbox"],
+  [role="menuitemradio"],
+  [role="option"],
+  [role="treeitem"],
+  [tabindex="-1"]
+):focus {
+  outline: none;
+}
+
+.vision-theme :focus-visible:not(
+  input:not([type="button"], [type="checkbox"], [type="color"], [type="file"], [type="image"], [type="radio"], [type="range"], [type="reset"], [type="submit"]),
+  textarea,
+  [contenteditable]:not([contenteditable="false"]),
+  [role="menuitem"],
+  [role="menuitemcheckbox"],
+  [role="menuitemradio"],
+  [role="option"],
+  [role="treeitem"],
+  [tabindex="-1"]
+) {
+  outline: var(--focus-outline-width, 2px) solid var(--focus-outline, var(--color-effect-focus-ring-brand));
+  outline-offset: var(--focus-outline-offset, 2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vision-theme *,
+  .vision-theme *::before,
+  .vision-theme *::after {
+    scroll-behavior: auto;
+  }
+
+  .vision-theme *:not(.vis-loading__graphic),
+  .vision-theme *::before,
+  .vision-theme *::after {
+    transition-duration: 0.01ms !important;
+  }
+
+  .vision-theme *:not(.vis-loading__graphic),
+  .vision-theme *:not(.vis-progressbar__indicator)::before,
+  .vision-theme *:not(.vis-progressbar__indicator)::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,98 @@
+dialog.vis-dialog {
+  max-inline-size: calc(100% - var(--space-32));
+  max-block-size: calc(100% - var(--space-32));
+  border: 0;
+  padding: 0;
+}
+
+dialog.vis-dialog:not([open]) {
+  display: none;
+}
+
+dialog.vis-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.vis-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: var(--color-component-mask, rgb(0 0 0 / 20%));
+  opacity: 1;
+}
+
+dialog.vis-dialog.vis-dialog-modal-enter-active,
+dialog.vis-dialog.vis-dialog-modal-enter-active::backdrop {
+  transition:
+    opacity var(--duration-considered) var(--ease-enter),
+    transform var(--duration-considered) var(--ease-enter);
+}
+
+dialog.vis-dialog.vis-dialog-modal-leave-active,
+dialog.vis-dialog.vis-dialog-modal-leave-active::backdrop {
+  transition:
+    opacity var(--duration-standard) var(--ease-exit),
+    transform var(--duration-standard) var(--ease-exit);
+}
+
+dialog.vis-dialog.vis-dialog-modal-enter-from {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.97);
+}
+
+dialog.vis-dialog.vis-dialog-modal-leave-to {
+  opacity: 0;
+  transform: translateY(-4px) scale(0.98);
+}
+
+dialog.vis-dialog.vis-dialog-modal-enter-from::backdrop,
+dialog.vis-dialog.vis-dialog-modal-leave-to::backdrop {
+  opacity: 0;
+}
+
+dialog.vis-dialog.vis-dialog-drawer-enter-active {
+  transition:
+    transform var(--duration-considered) var(--ease-enter),
+    opacity var(--duration-considered) var(--ease-enter);
+}
+
+dialog.vis-dialog.vis-dialog-drawer-leave-active {
+  transition:
+    transform var(--duration-standard) var(--ease-exit),
+    opacity var(--duration-standard) var(--ease-exit);
+}
+
+dialog.vis-dialog.vis-dialog-drawer-enter-active::backdrop {
+  transition: opacity var(--duration-considered) var(--ease-enter);
+}
+
+dialog.vis-dialog.vis-dialog-drawer-leave-active::backdrop {
+  transition: opacity var(--duration-standard) var(--ease-exit);
+}
+
+dialog.vis-dialog.position-right.vis-dialog-drawer-enter-from,
+dialog.vis-dialog.position-right.vis-dialog-drawer-leave-to {
+  transform: translateX(100%);
+}
+
+dialog.vis-dialog.position-bottom.vis-dialog-drawer-enter-from,
+dialog.vis-dialog.position-bottom.vis-dialog-drawer-leave-to {
+  transform: translateY(100%);
+}
+
+dialog.vis-dialog.vis-dialog-drawer-enter-from::backdrop,
+dialog.vis-dialog.vis-dialog-drawer-leave-to::backdrop {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.vis-dialog.vis-dialog-modal-enter-active,
+  dialog.vis-dialog.vis-dialog-modal-leave-active,
+  dialog.vis-dialog.vis-dialog-modal-enter-active::backdrop,
+  dialog.vis-dialog.vis-dialog-modal-leave-active::backdrop,
+  dialog.vis-dialog.vis-dialog-drawer-enter-active,
+  dialog.vis-dialog.vis-dialog-drawer-leave-active,
+  dialog.vis-dialog.vis-dialog-drawer-enter-active::backdrop,
+  dialog.vis-dialog.vis-dialog-drawer-leave-active::backdrop {
+    transition: none;
+  }
+}

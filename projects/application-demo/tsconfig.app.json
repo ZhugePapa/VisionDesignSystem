@@ -1,0 +1,21 @@
+{
+  "extends": "@vue/tsconfig/tsconfig.dom.json",
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "src/**/*.vue"
+  ],
+  "compilerOptions": {
+    "types": [
+      "vite/client"
+    ],
+    "paths": {
+      "vision-design-system": [
+        "../design-system/src/index.ts"
+      ],
+      "vision-design-system/*": [
+        "../design-system/src/*"
+      ]
+    }
+  }
+}

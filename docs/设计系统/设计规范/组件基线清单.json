@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "status": "workspace-baseline",
+  "package": {
+    "name": "vision-design-system",
+    "version": "1.2.0",
+    "entry": "vision-design-system",
+    "componentEntryPrefix": "vision-design-system/components/",
+    "engines": {
+      "node": ">=26.0.0",
+      "npm": ">=11.0.0"
+    },
+    "peerDependencies": {
+      "element-plus": "^2.14.0",
+      "vue": "^3.5.0"
+    }
+  },
+  "styles": {
+    "components": "vision-design-system/style.css",
+    "tokens": "vision-design-system/tokens.css",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "defaultTheme": "light"
+  },
+  "icons": {
+    "entry": "vision-design-system/components/icons",
+    "component": "Icon",
+    "namesExport": "iconNames",
+    "registryExport": "iconRegistry"
+  },
+  "docs": {
+    "start": "./规范总览.md",
+    "aiHandoff": "./AI使用说明与提示词.md",
+    "foundations": "./设计基础.md",
+    "motion": "./动效规范.md",
+    "focusRing": "./焦点环交互规范.md",
+    "generalComponents": "./通用组件规范.md",
+    "componentStates": "./组件状态清单.md",
+    "componentStateSpec": "./组件状态统一规范与优化方案.md",
+    "figmaPropertyAudit": "./Figma组件属性审查报告.md",
+    "businessComponents": "./业务组件规范.md",
+    "domainObjects": "./领域对象规范.md",
+    "patterns": "./页面与流程模式.md",
+    "guidelines": "./界面设计准则.md",
+    "releaseChecklist": "./发布与验收清单.md"
+  },
+  "sources": {
+    "package": "../../../projects/design-system/package.json",
+    "componentIndex": "../../../projects/design-system/src/index.ts",
+    "tokens": "../../../projects/design-system/src/styles/tokens.css",
+    "iconRegistry": "../../../projects/design-system/src/components/icons/generated/registry.generated.ts",
+    "componentDemoRoutes": "../../../projects/design-system/src/docs/demo-pages.ts",
+    "applicationDemoRoutes": "../../../projects/application-demo/src/demos/menu-application/router.ts"
+  },
+  "componentGroups": {
+    "accordion": [
+      "VisAccordion",
+      "VisAccordionItem"
+    ],
+    "ai": [
+      "VisAiActions",
+      "VisAiArtifact",
+      "VisAiAttachment",
+      "VisAiBubble",
+      "VisAiConversation",
+      "VisAiConversationItem",
+      "VisAiPrompts",
+      "VisAiSender",
+      "VisAiSenderAction",
+      "VisAiSkill",
+      "VisAiThinking"
+    ],
+    "alert": [
+      "VisAlert"
+    ],
+    "avatar": [
+      "VisAvatar",
+      "VisAvatarGroup",
+      "VisAvatarLabel"
+    ],
+    "badge": [
+      "VisBadge"
+    ],
+    "breadcrumb": [
+      "VisBreadcrumb"
+    ],
+    "button": [
+      "VisButton"
+    ],
+    "button-split": [
+      "VisButtonSplit"
+    ],
+    "card": [
+      "VisCard"
+    ],
+    "checkbox": [
+      "VisCheckbox",
+      "VisCheckboxGroup"
+    ],
+    "code-block": [
+      "VisCodeBlock"
+    ],
+    "code-experience": [
+      "VisCodeBlame",
+      "VisCodeBlameBar",
+      "VisCodeLine"
+    ],
+    "condition-group": [
+      "VisConditionGroup"
+    ],
+    "config-provider": [
+      "VisConfigProvider"
+    ],
+    "date-picker": [
+      "VisDatePicker"
+    ],
+    "description": [
+      "VisDescription",
+      "VisDescriptionItem",
+      "VisDescriptionTitle"
+    ],
+    "divider": [
+      "VisDivider"
+    ],
+    "drawer": [
+      "VisDrawer"
+    ],
+    "dropdown": [
+      "VisDropdown",
+      "VisDropdownDivider",
+      "VisDropdownHeader",
+      "VisDropdownItem"
+    ],
+    "featured-icon": [
+      "VisFeaturedIcon"
+    ],
+    "file-icon": [
+      "VisFileIcon"
+    ],
+    "filter": [
+      "VisFilter",
+      "VisFilterCell"
+    ],
+    "form": [
+      "VisForm",
+      "VisFormItem"
+    ],
+    "icons": [
+      "Icon"
+    ],
+    "input": [
+      "VisInput"
+    ],
+    "input-number": [
+      "VisInputNumber"
+    ],
+    "input-search-box": [
+      "VisInputSearchBox"
+    ],
+    "input-textarea": [
+      "VisInputTextarea"
+    ],
+    "link": [
+      "VisLink"
+    ],
+    "loading": [
+      "VisLoading",
+      "VisLoadingText"
+    ],
+    "markdown": [
+      "VisMarkdown"
+    ],
+    "menu": [
+      "VisMenu",
+      "VisMenuBrandMark",
+      "VisMenuGroup",
+      "VisMenuHeaderNavigation",
+      "VisMenuItem",
+      "VisProjectCell",
+      "VisProjectLogo"
+    ],
+    "message": [
+      "VisMessage"
+    ],
+    "modal": [
+      "VisModal",
+      "VisModalConfirm"
+    ],
+    "notification": [
+      "VisNotification"
+    ],
+    "page-header": [
+      "VisPageHeader"
+    ],
+    "pagination": [
+      "VisPagination"
+    ],
+    "popover": [
+      "VisPopover"
+    ],
+    "progress-bar": [
+      "VisProgressBar",
+      "VisProgressBarMultiple"
+    ],
+    "progress-circle": [
+      "VisProgressCircle"
+    ],
+    "radio": [
+      "VisRadio",
+      "VisRadioGroup"
+    ],
+    "rate": [
+      "VisRate"
+    ],
+    "scroll-shadow": [
+      "VisScrollShadow"
+    ],
+    "segmented": [
+      "VisSegmented"
+    ],
+    "select": [
+      "VisSelect"
+    ],
+    "slider": [
+      "VisSlider"
+    ],
+    "table": [
+      "VisTable",
+      "VisTableHeader",
+      "VisTableItem",
+      "VisTableLink",
+      "VisTableRow",
+      "VisTableSortIcon",
+      "VisTableTreePrefix",
+      "VisTableTrendIcon"
+    ],
+    "tabs": [
+      "VisTabs"
+    ],
+    "tag": [
+      "VisTag"
+    ],
+    "time-picker": [
+      "VisTimePicker"
+    ],
+    "toggle": [
+      "VisToggle"
+    ],
+    "toggle-button": [
+      "VisToggleButton"
+    ],
+    "tooltip": [
+      "VisTooltip"
+    ],
+    "tree-view": [
+      "VisTreeView"
+    ],
+    "upload": [
+      "VisUpload"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+.vis-icon {
+  color: currentColor;
+  display: inline-block;
+  flex: 0 0 auto;
+  vertical-align: middle;
+}
+
+.vis-icon [stroke],
+.vis-icon [stroke-width] {
+  stroke-width: var(--vis-icon-stroke-width);
+}

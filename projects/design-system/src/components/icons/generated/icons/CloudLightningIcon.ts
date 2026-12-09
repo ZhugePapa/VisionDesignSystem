@@ -1,0 +1,3 @@
+import { createIconComponent } from '../../createIconComponent'
+
+export const CloudLightningIcon = /* @__PURE__ */ createIconComponent("cloud-lightning", "CloudLightningIcon", [["path",{"d":"M12.6666 10.4959C13.8318 10.084 14.6666 8.9728 14.6666 7.66658C14.6666 6.10421 13.4723 4.82078 11.9468 4.6795C11.6348 2.78134 9.98648 1.33325 7.99998 1.33325C6.01348 1.33325 4.36519 2.78134 4.05314 4.6795C2.52765 4.82078 1.33331 6.10421 1.33331 7.66658C1.33331 8.9728 2.16812 10.084 3.33331 10.4959M8.66665 6.66658L5.99998 10.6666H9.99998L7.33331 14.6666","stroke":"currentColor","stroke-linecap":"round","stroke-linejoin":"round"}]])

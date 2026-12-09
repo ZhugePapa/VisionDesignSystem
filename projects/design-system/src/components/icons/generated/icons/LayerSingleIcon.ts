@@ -1,0 +1,3 @@
+import { createIconComponent } from '../../createIconComponent'
+
+export const LayerSingleIcon = /* @__PURE__ */ createIconComponent("layer-single", "LayerSingleIcon", [["path",{"d":"M8.23851 4.78594C8.15105 4.74221 8.10733 4.72035 8.06146 4.71174C8.02084 4.70412 7.97915 4.70412 7.93853 4.71174C7.89266 4.72035 7.84894 4.74221 7.76148 4.78594L1.33333 8.00001L7.76148 11.2141C7.84894 11.2578 7.89266 11.2797 7.93853 11.2883C7.97915 11.2959 8.02084 11.2959 8.06146 11.2883C8.10733 11.2797 8.15105 11.2578 8.23851 11.2141L14.6667 8.00001L8.23851 4.78594Z","stroke":"currentColor","stroke-linecap":"round","stroke-linejoin":"round"}]])

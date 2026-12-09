@@ -1,0 +1,3 @@
+import { createIconComponent } from '../../createIconComponent'
+
+export const CurrencyEthereumCircleIcon = /* @__PURE__ */ createIconComponent("currency-ethereum-circle", "CurrencyEthereumCircleIcon", [["path",{"d":"M4.33333 10.3333L8.00012 11.9999L11.6667 10.3333M14.6667 7.99992C14.6667 11.6818 11.6819 14.6666 7.99999 14.6666C4.3181 14.6666 1.33333 11.6818 1.33333 7.99992C1.33333 4.31802 4.3181 1.33325 7.99999 1.33325C11.6819 1.33325 14.6667 4.31802 14.6667 7.99992ZM4.33333 7.66658L8.00012 9.33325L11.6667 7.66658L8.00012 3.33325L4.33333 7.66658Z","stroke":"currentColor","stroke-linecap":"round","stroke-linejoin":"round"}]])
