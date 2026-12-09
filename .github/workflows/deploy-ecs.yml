@@ -21,6 +21,8 @@ jobs:
     environment:
       name: production
       url: https://vision.leoht.space
+    env:
+      SITE_URL: https://vision.leoht.space
 
     steps:
       - name: Checkout
@@ -35,25 +37,23 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Test API
-        run: npm run test:api
+      - name: Check design system
+        run: |
+          npm run lint:states
+          npm run test:conditions
 
       - name: Build
         run: npm run build
 
-      - name: Prepare production runtime
-        run: npm prune --omit=dev
-
-      - name: Package release
+      - name: Package static release
         run: |
           set -euo pipefail
-          release_dir="$(mktemp -d)"
-          trap 'rm -rf "${release_dir}"' EXIT
-          cp -R dist/docs "${release_dir}/dist"
-          cp -R projects/ai-chat/server "${release_dir}/server"
-          cp -R node_modules "${release_dir}/node_modules"
-          cp package.json package-lock.json "${release_dir}/"
-          tar -czf vision-release.tgz -C "${release_dir}" dist server node_modules package.json package-lock.json
+          test -s dist/docs/index.html
+          test -s dist/docs/demo/index.html
+          printf '%s\n' "${GITHUB_SHA}" > dist/docs/release-version.txt
+          tar -czf vision-release.tgz \
+            -C dist docs \
+            -C "${GITHUB_WORKSPACE}/scripts" deploy-ecs-static.sh
 
       - name: Configure SSH
         env:
@@ -77,34 +77,41 @@ jobs:
           printf '%s\n' "${ECS_KNOWN_HOSTS}" > "${HOME}/.ssh/known_hosts"
           chmod 600 "${HOME}/.ssh/known_hosts"
 
-      - name: Upload release
+      - name: Upload and activate release
         env:
           ECS_HOST: ${{ secrets.ECS_HOST }}
           ECS_PORT: ${{ secrets.ECS_PORT }}
           ECS_USER: ${{ secrets.ECS_USER }}
         run: |
-          scp \
-            -P "${ECS_PORT}" \
-            vision-release.tgz \
-            projects/ai-chat/deploy/deploy-release.sh \
-            "${ECS_USER}@${ECS_HOST}:/tmp/"
-
-      - name: Activate release
-        env:
-          ECS_HOST: ${{ secrets.ECS_HOST }}
-          ECS_PORT: ${{ secrets.ECS_PORT }}
-          ECS_USER: ${{ secrets.ECS_USER }}
-        run: |
-          ssh -p "${ECS_PORT}" "${ECS_USER}@${ECS_HOST}" \
-            "bash /tmp/deploy-release.sh /tmp/vision-release.tgz '${GITHUB_SHA}'"
+          set -euo pipefail
+          ssh -T \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            -o ConnectTimeout=15 \
+            -p "${ECS_PORT}" "${ECS_USER}@${ECS_HOST}" \
+            "set -eu
+            incoming=\$(mktemp -d /tmp/vision-static.XXXXXXXX)
+            trap 'rm -rf -- \"\${incoming}\"' EXIT
+            tar -xzf - --no-same-owner -C \"\${incoming}\"
+            bash \"\${incoming}/deploy-ecs-static.sh\" \"\${incoming}/docs\" '${GITHUB_SHA}'" \
+            < vision-release.tgz
 
       - name: Verify production
         run: |
-          curl \
-            --fail \
-            --location \
-            --retry 5 \
-            --retry-delay 2 \
-            --show-error \
-            --silent \
-            https://vision.leoht.space/api/health
+          set -euo pipefail
+          response=$(mktemp)
+          trap 'rm -f -- "${response}"' EXIT
+
+          for file in index.html demo/index.html release-version.txt; do
+            route="${file%index.html}"
+            curl --fail --silent --show-error --location \
+              --retry 5 --retry-delay 2 --max-time 20 \
+              --header 'Cache-Control: no-cache' \
+              --output "${response}" \
+              "${SITE_URL}/${route}?release=${GITHUB_SHA}"
+            if ! cmp -s "dist/docs/${file}" "${response}"; then
+              echo "::error::Production did not return the deployed file for /${route}"
+              exit 1
+            fi
+            echo "Verified ${SITE_URL}/${route}"
+          done
