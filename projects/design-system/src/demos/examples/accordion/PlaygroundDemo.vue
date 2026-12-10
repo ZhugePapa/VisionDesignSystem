@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 
-import { DocPlayground, DocPlaygroundControl } from '../../../docs/components'
+import { DocPlayground, DocPlaygroundSwitch } from '../../../docs/components'
 import {
   VisAccordion,
   VisSegmented,
-  VisToggle,
   type VisAccordionItemData,
   type VisAccordionSize,
   type VisAccordionValue,
@@ -78,42 +77,34 @@ watch(multiple, (isMultiple) => {
 <template>
   <DocPlayground>
     <template #controls>
-      <DocPlaygroundControl label="外观">
-        <VisSegmented
-          v-model="styleMode"
-          :options="styleOptions"
-          size="md"
-          :icon="false"
-          aria-label="折叠面板外观样式"
-        />
-      </DocPlaygroundControl>
+      <VisSegmented
+        v-model="styleMode"
+        :options="styleOptions"
+        size="md"
+        :icon="false"
+        aria-label="折叠面板外观样式"
+      />
 
-      <DocPlaygroundControl label="尺寸">
-        <VisSegmented
-          v-model="sizeMode"
-          :options="sizeOptions"
-          size="md"
-          :icon="false"
-          aria-label="折叠面板尺寸"
-        />
-      </DocPlaygroundControl>
+      <VisSegmented
+        v-model="sizeMode"
+        :options="sizeOptions"
+        size="md"
+        :icon="false"
+        aria-label="折叠面板尺寸"
+      />
 
-      <DocPlaygroundControl label="左侧图标">
-        <VisToggle v-model="showIcon" size="md" aria-label="切换左侧图标显示" />
-      </DocPlaygroundControl>
+      <DocPlaygroundSwitch v-model="showIcon" label="左侧图标" />
 
-      <DocPlaygroundControl label="多项展开">
-        <VisToggle v-model="multiple" size="md" aria-label="切换多项同时展开" />
-      </DocPlaygroundControl>
+      <DocPlaygroundSwitch v-model="multiple" label="多项展开" />
     </template>
 
     <VisAccordion
       v-model="activeValue"
       :items="items"
-      :multiple="multiple"
-      :size="sizeMode"
       :borderless="styleMode === 'borderless'"
+      :size="sizeMode"
       :icon="showIcon"
+      :multiple="multiple"
     />
   </DocPlayground>
 </template>

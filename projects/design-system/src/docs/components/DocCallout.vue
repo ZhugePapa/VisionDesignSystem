@@ -91,13 +91,13 @@ const normalizedTone = computed<'info' | 'tip' | 'warning'>(() => {
 .doc-callout__title {
   color: var(--color-text-primary);
   font-size: var(--font-text-md-size);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   line-height: var(--font-text-md-line-height);
 }
 
 .doc-callout__content {
   font-size: var(--font-text-md-size);
-  line-height: 1.6;
+  line-height: var(--font-text-md-line-height);
 }
 
 .doc-callout__content :deep(p) {

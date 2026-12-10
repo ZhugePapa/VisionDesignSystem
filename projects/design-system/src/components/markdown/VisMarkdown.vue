@@ -309,8 +309,11 @@ export default defineComponent({
       attrs.key = `${tagName}-${index}`
 
       if (tagName === 'a' && props.openLinksInNewTab) {
-        attrs.target = '_blank'
-        attrs.rel = 'noopener noreferrer'
+        const href = String(attrs.href ?? '')
+        if (/^(?:https?:)?\/\//i.test(href)) {
+          attrs.target = '_blank'
+          attrs.rel = 'noopener noreferrer'
+        }
       }
 
       const isCodeBlock = tagName === 'code' && element.parentElement?.tagName.toLowerCase() === 'pre'
@@ -351,6 +354,12 @@ export default defineComponent({
           code: source,
           class: 'vis-markdown__code-block',
         })
+      }
+
+      if (tagName === 'table' && !mappedComponent) {
+        return h('div', { key: `${tagName}-wrap-${index}`, class: 'vis-markdown__table-wrap' }, [
+          h('table', attrs, children),
+        ])
       }
 
       if (mappedComponent) {
@@ -416,8 +425,11 @@ export default defineComponent({
 <style>
 .vis-markdown {
   color: var(--color-text-secondary);
+  font-family: var(--font-family-text);
   font-size: var(--font-text-md-size);
+  font-weight: var(--font-weight-regular);
   line-height: var(--font-text-md-line-height);
+  letter-spacing: var(--font-tracking-body);
   inline-size: 100%;
 }
 
@@ -438,13 +450,13 @@ export default defineComponent({
   color: var(--color-text-primary);
   font-family: var(--font-family-heading);
   letter-spacing: var(--font-tracking-body);
-  margin: 0 0 var(--space-12) 0;
+  margin: var(--space-24) 0 var(--space-8) 0;
 }
 
 .vis-markdown h1,
 .vis-markdown h2,
 .vis-markdown h3 {
-  font-weight: 500;
+  font-weight: var(--font-weight-semibold);
   letter-spacing: var(--font-tracking-display);
   text-wrap: balance;
 }
@@ -452,22 +464,29 @@ export default defineComponent({
 .vis-markdown h4,
 .vis-markdown h5,
 .vis-markdown h6 {
-  font-weight: 500;
+  font-weight: var(--font-weight-semibold);
 }
 
 .vis-markdown h1 {
+  margin: var(--space-40) 0 var(--space-16) 0;
   font-size: var(--font-heading-h1-size);
   line-height: var(--font-heading-h1-line-height);
 }
 
 .vis-markdown h2 {
+  margin: var(--space-40) 0 var(--space-16) 0;
   font-size: var(--font-heading-h2-size);
   line-height: var(--font-heading-h2-line-height);
 }
 
 .vis-markdown h3 {
+  margin: var(--space-32) 0 var(--space-12) 0;
   font-size: var(--font-heading-h3-size);
   line-height: var(--font-heading-h3-line-height);
+}
+
+.vis-markdown h2 + h3 {
+  margin-top: var(--space-16);
 }
 
 .vis-markdown h4 {
@@ -485,31 +504,27 @@ export default defineComponent({
   line-height: var(--font-heading-h6-line-height);
 }
 
-.vis-markdown p {
-  margin: 0 0 var(--space-12) 0;
-}
-
-.vis-markdown p:first-child,
-.vis-markdown ul:first-child,
-.vis-markdown ol:first-child,
-.vis-markdown pre:first-child,
-.vis-markdown table:first-child {
+.vis-markdown > :first-child {
   margin-top: 0;
 }
 
-.vis-markdown p:last-child,
-.vis-markdown ul:last-child,
-.vis-markdown ol:last-child,
-.vis-markdown pre:last-child,
-.vis-markdown table:last-child {
+.vis-markdown > :last-child {
   margin-bottom: 0;
+}
+
+.vis-markdown p {
+  margin: 0 0 var(--space-16) 0;
 }
 
 .vis-markdown ul,
 .vis-markdown ol {
-  display: flow-root;
-  margin: 0 0 var(--space-12) var(--space-16);
-  padding: 0 0 0 var(--space-16);
+  margin: 0 0 var(--space-20) 0;
+  padding: 0 0 0 var(--space-20);
+}
+
+.vis-markdown li > ul,
+.vis-markdown li > ol {
+  margin: var(--space-8) 0 0 0;
 }
 
 .vis-markdown ol > li {
@@ -522,100 +537,117 @@ export default defineComponent({
 
 .vis-markdown li {
   color: var(--color-text-secondary);
-  margin: 0 0 var(--space-4) 0;
+  margin: 0 0 var(--space-8) 0;
   position: relative;
+}
+
+.vis-markdown li:last-child {
+  margin-bottom: 0;
 }
 
 .vis-markdown li::marker {
   color: var(--color-fg-tertiary);
   font-size: var(--font-text-md-size);
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
   line-height: var(--font-text-md-line-height);
 }
 
 .vis-markdown hr {
   border: 0;
   border-top: 1px solid var(--color-border-default);
-  margin: var(--space-24) 0;
+  margin: var(--space-32) 0;
+}
+
+.vis-markdown__table-wrap {
+  box-sizing: border-box;
+  inline-size: 100%;
+  margin: var(--space-16) 0 var(--space-24) 0;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+  overflow-x: auto;
+}
+
+.vis-markdown__table-wrap > table,
+.vis-markdown > table {
+  inline-size: 100%;
+  min-inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--color-bg-surface);
 }
 
 .vis-markdown > table {
-  background: var(--color-bg-canvas);
   border: 1px solid var(--color-border-default);
-  border-collapse: separate;
-  border-radius: var(--radius-sm);
-  border-spacing: 0;
-  display: block;
-  inline-size: max-content;
-  margin: 0 0 var(--space-24) 0;
-  max-inline-size: 100%;
-  overflow: auto;
+  border-radius: var(--radius-md);
+  margin: var(--space-16) 0 var(--space-24) 0;
+  overflow: hidden;
 }
 
+.vis-markdown__table-wrap thead,
 .vis-markdown > table thead {
-  background-color: var(--color-bg-secondary);
+  background-color: var(--color-bg-primary);
 }
 
+.vis-markdown__table-wrap tbody,
+.vis-markdown__table-wrap tbody tr,
 .vis-markdown > table tbody,
 .vis-markdown > table tbody tr {
   background-color: var(--color-bg-surface);
 }
 
+.vis-markdown__table-wrap tbody tr,
 .vis-markdown > table tbody tr {
   transition: background-color var(--duration-fast) var(--ease-standard);
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .vis-markdown__table-wrap tbody tr:hover,
   .vis-markdown > table tbody tr:hover {
     background-color: var(--color-bg-secondary);
   }
 }
 
+.vis-markdown__table-wrap th,
+.vis-markdown__table-wrap td,
 .vis-markdown > table th,
 .vis-markdown > table td {
   border: 0;
-  border-inline-end: 1px solid var(--color-border-default);
   border-block-end: 1px solid var(--color-border-default);
-  padding: var(--space-8) var(--space-12);
+  padding: var(--space-12) var(--vis-table-cell-padding-inline, var(--space-16));
+  vertical-align: top;
 }
 
-.vis-markdown > table tr > :last-child {
-  border-inline-end: 0;
-}
-
+.vis-markdown__table-wrap tbody tr:last-child > td,
 .vis-markdown > table tbody tr:last-child > td {
   border-block-end: 0;
 }
 
+.vis-markdown__table-wrap th,
 .vis-markdown > table th {
   color: var(--color-text-primary);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   text-align: left;
+  white-space: nowrap;
 }
 
+.vis-markdown__table-wrap td,
 .vis-markdown > table td {
   color: var(--color-text-secondary);
 }
 
 .vis-markdown strong {
   color: var(--color-text-primary);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 .vis-markdown blockquote {
-  background-color: var(--color-bg-surface);
+  background-color: var(--color-bg-primary);
   border: 1px solid var(--color-border-default);
-  border-left: var(--space-4) solid var(--color-fg-disabled);
+  border-left: var(--space-4) solid var(--color-border-strong);
   border-radius: var(--radius-sm);
-  margin: var(--space-12) 0;
-  padding: var(--space-12);
-  transition: background-color var(--duration-fast) var(--ease-standard);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .vis-markdown blockquote:hover {
-    background-color: var(--color-bg-tertiary);
-  }
+  margin: var(--space-16) 0 var(--space-24) 0;
+  padding: var(--space-12) var(--space-16);
 }
 
 .vis-markdown pre:not(.vis-code-block__pre),
@@ -626,24 +658,28 @@ export default defineComponent({
 }
 
 .vis-markdown pre:not(.vis-code-block__pre) {
-  margin: 0 0 var(--space-12) 0;
+  margin: var(--space-16) 0 var(--space-24) 0;
   overflow-x: auto;
 }
 
 .vis-markdown pre:not(.vis-code-block__pre) code {
   background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-default);
   border-radius: var(--radius-sm);
   color: var(--color-text-secondary);
   display: block;
+  font-family: var(--font-family-mono);
   font-size: var(--font-code-md-size);
+  font-weight: var(--font-weight-regular);
   line-height: var(--font-code-md-line-height);
+  font-variant-ligatures: none;
   margin: 0;
   padding: var(--space-16);
 }
 
 .vis-markdown .vis-code-block {
   max-width: none;
-  margin: 0 0 var(--space-12);
+  margin: var(--space-16) 0 var(--space-24) 0;
 }
 
 .vis-markdown__syntax--comment {
@@ -708,7 +744,7 @@ export default defineComponent({
   color: var(--color-text-secondary);
   font-family: var(--font-family-mono);
   font-size: var(--font-code-sm-size);
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
   line-height: var(--font-code-sm-line-height);
   font-variant-ligatures: none;
   margin-inline: 2px;
@@ -718,15 +754,22 @@ export default defineComponent({
 
 .vis-markdown img {
   block-size: auto;
+  border-radius: var(--radius-sm);
   margin: var(--space-8) 0;
   max-inline-size: 100%;
 }
 
 .vis-markdown a {
+  border-radius: var(--radius-sm);
   color: var(--color-text-brand-primary);
   position: relative;
   text-decoration: none;
   transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.vis-markdown a:focus-visible {
+  outline: var(--focus-outline-width) solid var(--focus-outline);
+  outline-offset: var(--focus-outline-offset);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -758,7 +801,7 @@ export default defineComponent({
 .vis-markdown__incomplete--code {
   block-size: var(--space-48);
   display: block;
-  inline-size: min(100%, 360px);
+  inline-size: min(100%, var(--space-384));
   margin: 0 0 var(--space-12) 0;
 }
 
@@ -771,6 +814,7 @@ export default defineComponent({
   border: 1px solid var(--color-border-default);
   border-radius: var(--radius-sm);
   color: var(--color-text-secondary);
+  font-family: var(--font-family-mono);
   font-size: var(--font-code-sm-size);
   line-height: var(--font-code-sm-line-height);
   margin-top: var(--space-16);
@@ -802,7 +846,6 @@ export default defineComponent({
 
 @media (prefers-reduced-motion: reduce) {
   .vis-markdown tbody tr,
-  .vis-markdown blockquote,
   .vis-markdown a {
     transition: none;
   }

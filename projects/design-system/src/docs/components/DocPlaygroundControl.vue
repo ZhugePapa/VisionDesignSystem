@@ -22,7 +22,7 @@ defineProps<{
   gap: var(--space-8);
   color: var(--color-text-tertiary);
   font-size: var(--font-text-md-size);
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
   line-height: var(--font-text-md-line-height);
   white-space: nowrap;
 }

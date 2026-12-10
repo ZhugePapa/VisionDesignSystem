@@ -81,7 +81,7 @@ function toVisTableRows(section: DocApiSection): VisTableRowData[] {
         :key="section.title"
         class="doc-api__group"
       >
-        <h4 class="doc-api__subtitle">{{ section.title }}</h4>
+        <h6 class="doc-api__subtitle">{{ section.title }}</h6>
 
         <VisTable
           class="doc-api__table"
@@ -122,14 +122,14 @@ function toVisTableRows(section: DocApiSection): VisTableRowData[] {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-32);
+  gap: var(--space-40);
   min-inline-size: 0;
 }
 
 .doc-api__major {
   display: flex;
   flex-direction: column;
-  gap: var(--space-20);
+  gap: var(--space-24);
   min-inline-size: 0;
 }
 
@@ -137,10 +137,10 @@ function toVisTableRows(section: DocApiSection): VisTableRowData[] {
   margin: 0;
   color: var(--color-text-primary);
   font-family: var(--font-family-heading);
-  font-size: var(--font-heading-h3-size);
-  font-weight: 500;
-  line-height: var(--font-heading-h3-line-height);
-  letter-spacing: var(--font-tracking-display);
+  font-size: var(--font-heading-h5-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-heading-h5-line-height);
+  letter-spacing: var(--font-tracking-body);
   text-wrap: balance;
   scroll-margin-top: var(--space-24);
 }
@@ -148,7 +148,7 @@ function toVisTableRows(section: DocApiSection): VisTableRowData[] {
 .doc-api__group {
   display: flex;
   flex-direction: column;
-  gap: var(--space-12);
+  gap: var(--space-8);
   min-inline-size: 0;
 }
 
@@ -156,9 +156,10 @@ function toVisTableRows(section: DocApiSection): VisTableRowData[] {
   margin: 0;
   color: var(--color-text-primary);
   font-family: var(--font-family-heading);
-  font-size: var(--font-heading-h4-size);
-  font-weight: 500;
-  line-height: var(--font-heading-h4-line-height);
+  font-size: var(--font-heading-h6-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-heading-h6-line-height);
+  letter-spacing: var(--font-tracking-body);
 }
 
 .doc-api__table {

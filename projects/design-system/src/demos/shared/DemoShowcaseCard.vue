@@ -120,7 +120,7 @@ const codeVisible = ref(false)
   margin: 0;
   color: var(--color-text-primary);
   font-size: var(--font-text-lg-size);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   line-height: var(--font-text-lg-line-height);
 }
 

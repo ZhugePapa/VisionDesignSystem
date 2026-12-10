@@ -73,7 +73,7 @@ function loadView(model: VisFilterModel) { advanced.value = { ...model, expressi
 .filter-demo__section { display: flex; flex-direction: column; gap: var(--space-16); min-inline-size: 0; }
 .filter-demo__save, .filter-demo__saved { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-8); }
 .filter-demo__save .vis-input { inline-size: 240px; }
-.filter-demo pre { padding: var(--space-16); background: var(--color-bg-secondary); overflow: auto; max-block-size: 320px; font-size: 12px; }
+.filter-demo pre { padding: var(--space-16); background: var(--color-bg-secondary); overflow: auto; max-block-size: 320px; font-size: var(--font-code-sm-size); line-height: var(--font-code-sm-line-height); }
 .filter-demo summary { cursor: pointer; }
 .filter-demo__note { font-size: var(--font-text-sm-size); }
 @media (max-width: 760px) { .filter-demo__intro { align-items: start; flex-direction: column; } }

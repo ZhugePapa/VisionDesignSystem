@@ -44,6 +44,6 @@ const customErrors = ref<VisConditionError[]>([])
 .condition-demo__heading, .condition-demo__actions { display: flex; align-items: center; gap: var(--space-12); }
 .condition-demo__heading { justify-content: space-between; }
 .condition-demo__editor { padding: var(--space-20); background: var(--color-bg-canvas); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); }
-.condition-demo pre { overflow: auto; max-block-size: 360px; padding: var(--space-16); background: var(--color-bg-secondary); font-size: 12px; }
+.condition-demo pre { overflow: auto; max-block-size: 360px; padding: var(--space-16); background: var(--color-bg-secondary); font-size: var(--font-code-sm-size); line-height: var(--font-code-sm-line-height); }
 .condition-demo summary { cursor: pointer; }
 </style>

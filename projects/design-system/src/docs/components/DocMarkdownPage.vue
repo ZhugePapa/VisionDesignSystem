@@ -60,6 +60,8 @@ const docPurifyConfig = {
     'align',
     'padded',
     'resettable',
+    'spec',
+    'bare',
     'height',
     'code-collapsed-height',
     'code-language',
@@ -143,7 +145,7 @@ provide(docPageContextKey, {
   min-inline-size: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-40);
+  gap: var(--space-48);
   animation: doc-md-enter var(--duration-considered) var(--ease-enter);
 }
 
@@ -158,7 +160,7 @@ provide(docPageContextKey, {
   color: var(--color-text-primary);
   font-family: var(--font-family-heading);
   font-size: var(--font-heading-h1-size);
-  font-weight: 500;
+  font-weight: var(--font-weight-semibold);
   line-height: var(--font-heading-h1-line-height);
   letter-spacing: var(--font-tracking-display);
   text-wrap: balance;
@@ -169,11 +171,11 @@ provide(docPageContextKey, {
   color: var(--color-text-secondary);
   font-family: var(--font-family-text);
   font-size: var(--font-text-md-size);
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
   line-height: var(--font-text-md-line-height);
 }
 
-/* 文档文章正文排版（固定 1000px 内容宽度与 40px 章节节奏） */
+/* 文档文章正文排版（固定 1000px 内容宽度与 56px 大板块节奏） */
 .doc-md-page__body {
   min-inline-size: 0;
 }
@@ -188,7 +190,7 @@ provide(docPageContextKey, {
   inline-size: 100%;
   max-inline-size: none;
   min-inline-size: 0;
-  margin-block-start: var(--space-40);
+  margin-block-start: var(--space-56);
 }
 
 .doc-md-page__body :deep(.vis-markdown > .doc-md-block:first-child) {
@@ -198,11 +200,13 @@ provide(docPageContextKey, {
 .doc-md-page__body :deep(.vis-markdown > h2 + .doc-md-block),
 .doc-md-page__body :deep(.vis-markdown > h3 + .doc-md-block),
 .doc-md-page__body :deep(.vis-markdown > p + .doc-md-block) {
-  margin-block-start: var(--space-12);
+  margin-block-start: var(--space-16);
 }
 
 .doc-md-page__body :deep(.vis-markdown > h2) {
-  margin: var(--space-40) 0 var(--space-12);
+  margin: var(--space-56) 0 var(--space-16);
+  font-size: var(--font-heading-h3-size);
+  line-height: var(--font-heading-h3-line-height);
   scroll-margin-top: var(--space-24);
 }
 
@@ -211,15 +215,21 @@ provide(docPageContextKey, {
 }
 
 .doc-md-page__body :deep(.vis-markdown > h3) {
-  margin: var(--space-24) 0 var(--space-8);
+  margin: var(--space-32) 0 var(--space-12);
+  font-size: var(--font-heading-h5-size);
+  line-height: var(--font-heading-h5-line-height);
+  letter-spacing: var(--font-tracking-body);
   scroll-margin-top: var(--space-24);
 }
 
-.doc-md-page__body :deep(.vis-markdown > p) {
-  margin: 0 0 var(--space-12);
-  color: var(--color-text-secondary);
-  font-size: var(--font-text-md-size);
-  line-height: var(--font-text-md-line-height);
+.doc-md-page__body :deep(.vis-markdown > h2 + h3) {
+  margin-block-start: var(--space-16);
+}
+
+.doc-md-page__body :deep(.vis-markdown > h4),
+.doc-md-page__body :deep(.vis-markdown > h5) {
+  font-size: var(--font-heading-h5-size);
+  line-height: var(--font-heading-h5-line-height);
 }
 
 .doc-md-page__body :deep(.vis-markdown > p:has(.doc-demo-box, .doc-api, .doc-callout)) {
@@ -227,23 +237,7 @@ provide(docPageContextKey, {
   margin: 0;
 }
 
-.doc-md-page__body :deep(.vis-markdown > ul),
-.doc-md-page__body :deep(.vis-markdown > ol) {
-  margin: 0 0 var(--space-12);
-  padding-inline-start: var(--space-20);
-  color: var(--color-text-secondary);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
-}
-
-.doc-md-page__body :deep(.vis-markdown > ul li),
-.doc-md-page__body :deep(.vis-markdown > ol li) {
-  line-height: var(--font-text-md-line-height);
-}
-
 .doc-md-page__body :deep(.vis-markdown .vis-code-block) {
-  margin: 0;
   max-inline-size: none;
   max-width: none;
 }

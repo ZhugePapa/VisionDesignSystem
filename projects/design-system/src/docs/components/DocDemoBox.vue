@@ -40,6 +40,8 @@ const props = withDefaults(
     align?: 'stretch' | 'center' | 'top'
     padded?: boolean | string
     resettable?: boolean | string
+    spec?: boolean | string
+    bare?: boolean | string
     height?: number | string
     codeCollapsedHeight?: number | string
     codeLanguage?: string
@@ -54,7 +56,9 @@ const props = withDefaults(
     align: 'stretch',
     padded: true,
     resettable: false,
-    height: 420,
+    spec: false,
+    bare: false,
+    height: undefined,
     codeCollapsedHeight: 360,
     codeLanguage: 'vue',
     streamStatus: undefined,
@@ -70,6 +74,7 @@ const isResetSpinning = ref(false)
 const copied = ref(false)
 const stageHostRef = ref<HTMLElement | null>(null)
 const codeContentRef = ref<HTMLElement | null>(null)
+const lastPreviewHeight = ref(0)
 const isCodeExpanded = ref(false)
 const isCodeOverflowing = ref(false)
 const codeNaturalHeight = ref(0)
@@ -88,16 +93,35 @@ const isLocalOverrideActive = computed(
   () => localThemeOverride.value !== null && localThemeOverride.value !== globalTheme.value,
 )
 const isPadded = computed(() => props.padded !== false && props.padded !== 'false')
-const isResettable = computed(() => props.resettable === true || props.resettable === 'true')
+const isSpecMode = computed(() => props.spec === true || props.spec === 'true' || props.spec === '')
+const isBareMode = computed(() => props.bare === true || props.bare === 'true' || props.bare === '')
+const isResettable = computed(
+  () => !isSpecMode.value && (props.resettable === true || props.resettable === 'true'),
+)
+const showHeader = computed(() => !isSpecMode.value || Boolean(props.title || props.description))
 const resolvedHeight = computed(() => {
   if (typeof props.height === 'number' && Number.isFinite(props.height)) {
     return `${props.height}px`
   }
   const raw = String(props.height ?? '').trim()
-  if (!raw) return '420px'
+  if (!raw) return isSpecMode.value || isBareMode.value ? 'auto' : '420px'
   return /^\d+(?:\.\d+)?$/.test(raw) ? `${raw}px` : raw
 })
+const resolvedHeightPx = computed(() => {
+  if (typeof props.height === 'number' && Number.isFinite(props.height) && props.height > 0) {
+    return props.height
+  }
+  const raw = String(props.height ?? '').trim()
+  const parsed = Number.parseFloat(raw)
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : 420
+})
 const resolvedCodeCollapsedPx = computed(() => {
+  if (lastPreviewHeight.value > 0) {
+    return lastPreviewHeight.value
+  }
+  if (!isSpecMode.value && !isBareMode.value) {
+    return resolvedHeightPx.value
+  }
   if (typeof props.codeCollapsedHeight === 'number' && Number.isFinite(props.codeCollapsedHeight)) {
     return props.codeCollapsedHeight
   }
@@ -182,7 +206,14 @@ function blurPointerTrigger(event: MouseEvent): void {
 }
 
 function handleTabChange(value: VisSegmentedValue): void {
-  activeTab.value = value === 'code' ? 'code' : 'preview'
+  const nextTab = value === 'code' ? 'code' : 'preview'
+  if (nextTab === 'code' && stageHostRef.value) {
+    const measured = Math.round(stageHostRef.value.getBoundingClientRect().height)
+    if (measured > 0) {
+      lastPreviewHeight.value = measured
+    }
+  }
+  activeTab.value = nextTab
 }
 
 function toggleLocalTheme(event: MouseEvent): void {
@@ -274,13 +305,17 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section class="doc-demo-box" :data-view="activeTab">
-    <div class="doc-demo-box__header">
-      <div class="doc-demo-box__bar">
+  <section
+    class="doc-demo-box"
+    :class="{ 'is-spec': isSpecMode, 'is-bare': isBareMode }"
+    :data-view="isSpecMode ? 'preview' : activeTab"
+  >
+    <div v-if="showHeader" class="doc-demo-box__header">
+      <div v-if="title || !isSpecMode" class="doc-demo-box__bar">
         <h2 v-if="title" class="doc-demo-box__title">{{ title }}</h2>
         <span v-else class="doc-demo-box__spacer" aria-hidden="true" />
 
-        <div class="doc-demo-box__actions">
+        <div v-if="!isSpecMode" class="doc-demo-box__actions">
           <VisTooltip
             v-if="isResettable && activeTab === 'preview'"
             content="重置演示状态"
@@ -369,7 +404,7 @@ onBeforeUnmount(() => {
     >
       <Transition name="doc-demo-view" mode="out-in">
         <div
-          v-if="activeTab === 'preview'"
+          v-if="isSpecMode || activeTab === 'preview'"
           key="preview"
           ref="stageHostRef"
           class="doc-demo-box__stage"
@@ -450,6 +485,27 @@ onBeforeUnmount(() => {
   gap: var(--space-12);
 }
 
+.doc-demo-box.is-spec {
+  margin-block-end: var(--space-20);
+}
+
+.doc-demo-box.is-bare .doc-demo-box__card {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.doc-demo-box.is-bare .doc-demo-box__stage {
+  min-block-size: auto;
+  background: transparent;
+}
+
+.doc-demo-box.is-bare .doc-demo-box__stage.is-padded :deep(.doc-demo-box__provider) {
+  padding: 0;
+}
+
 .doc-demo-box__header {
   display: flex;
   flex-direction: column;
@@ -470,9 +526,9 @@ onBeforeUnmount(() => {
   flex: 1 1 200px;
   color: var(--color-text-primary);
   font-family: var(--font-family-heading);
-  font-size: var(--font-heading-h2-size);
-  font-weight: 500;
-  line-height: var(--font-heading-h2-line-height);
+  font-size: var(--font-heading-h3-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-heading-h3-line-height);
   letter-spacing: var(--font-tracking-display);
   text-wrap: balance;
   scroll-margin-top: var(--space-24);
@@ -486,7 +542,7 @@ onBeforeUnmount(() => {
   margin: 0;
   color: var(--color-text-secondary);
   font-size: var(--font-text-md-size);
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
   line-height: var(--font-text-md-line-height);
 }
 
@@ -523,12 +579,16 @@ onBeforeUnmount(() => {
   border: 1px solid var(--color-border-default);
   border-radius: var(--radius-md);
   background: var(--color-bg-surface);
-  box-shadow: none;
+  box-shadow: var(--shadow-default-xs);
   overflow: hidden;
   transition:
     background-color var(--duration-standard) var(--ease-standard),
     border-color var(--duration-standard) var(--ease-standard),
     color var(--duration-standard) var(--ease-standard);
+}
+
+.doc-demo-box:not(.is-spec):not(.is-bare) .doc-demo-box__card {
+  min-block-size: var(--doc-demo-code-height, var(--doc-demo-height, 420px));
 }
 
 .doc-demo-box__stage {
@@ -540,10 +600,7 @@ onBeforeUnmount(() => {
   color: var(--color-text-primary);
 }
 
-.doc-demo-box__stage.surface-canvas {
-  background: var(--color-bg-surface);
-}
-
+.doc-demo-box__stage.surface-canvas,
 .doc-demo-box__stage.surface-secondary {
   background: var(--color-bg-surface);
 }
@@ -596,6 +653,7 @@ onBeforeUnmount(() => {
 .doc-demo-box__code {
   position: relative;
   min-inline-size: 0;
+  min-block-size: var(--doc-demo-code-height, var(--doc-demo-height, 420px));
   display: flex;
   flex-direction: column;
   background: var(--color-bg-primary);

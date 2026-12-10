@@ -3,7 +3,6 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 
 import aiDemoImage from './assets/avatars/avatar-06.png'
-import githubIconUrl from './assets/github.svg'
 import {
   VisAiActions,
   VisAiArtifact,
@@ -14,7 +13,6 @@ import {
   VisAiSender,
   VisAiThinking,
 } from './components/ai'
-import VisAccordion from './components/accordion/VisAccordion.vue'
 import VisAlert from './components/alert/VisAlert.vue'
 import { VisAvatar, VisAvatarGroup, VisAvatarLabel } from './components/avatar'
 import VisBadge from './components/badge/VisBadge.vue'
@@ -66,7 +64,6 @@ import VisToggleButton from './components/toggle-button/VisToggleButton.vue'
 import VisTooltip from './components/tooltip/VisTooltip.vue'
 import VisTreeView from './components/tree-view/VisTreeView.vue'
 import VisUpload from './components/upload/VisUpload.vue'
-import type { VisAccordionItemData, VisAccordionItemKey } from './components/accordion/accordion.types'
 import type {
   VisAiActionFeedback,
   VisAiAttachmentItem,
@@ -82,6 +79,7 @@ import type {
   VisBadgeSize,
   VisBadgeVariantType,
 } from './components/badge/badge.types'
+import type { VisBreadcrumbItem } from './components/breadcrumb/breadcrumb.types'
 import type {
   VisCodeBlameRank,
   VisCodeLineData,
@@ -138,7 +136,6 @@ import DocMarkdownPage from './docs/components/DocMarkdownPage.vue'
 import { slugifyDocHeading } from './docs/doc-markdown'
 import FilterDemo from './demos/filter/FilterDemo.vue'
 import ConditionGroupDemo from './demos/filter/ConditionGroupDemo.vue'
-import AccordionDemo from './demos/components/AccordionDemo.vue'
 import AlertDemo from './demos/components/AlertDemo.vue'
 import BadgeDemo from './demos/components/BadgeDemo.vue'
 import { filterApi, conditionGroupApi, filterEvents, conditionGroupEvents, conditionValueSlots, conditionGroupExposes, filterExposes } from './docs/filter-api'
@@ -446,9 +443,6 @@ const modalOpen = ref(true)
 const dialogExampleOpen = ref(false)
 const drawerExampleOpen = ref(false)
 const tagChecked = ref(true)
-const accordionActiveKey = ref<VisAccordionItemKey | null>('patterns')
-const accordionBorderlessKey = ref<VisAccordionItemKey | null>('overview')
-const accordionNoIconKey = ref<VisAccordionItemKey | null>('overview')
 const alertType = ref<VisAlertType>('info')
 const alertDescription = ref(false)
 const alertActions = ref(false)
@@ -537,18 +531,6 @@ const tableActiveRowKey = ref<VisTableRowKey | null>(null)
 const tableHighlightActiveRow = ref(false)
 const tableFixedStartColumns = ref(1)
 const tableFixedEndColumns = ref(1)
-
-const accordionContent =
-  '设计系统（Design System） 是一套用于指导产品设计和开发的标准化工具、规则和组件集合。它的核心目标是确保产品在视觉、交互和功能上保持一致性，同时提升团队协作效率。以下是设计系统的关键要素和意义。'
-
-const accordionItems: VisAccordionItemData[] = [
-  { key: 'overview', title: '折叠面板', content: accordionContent },
-  { key: 'principles', title: '折叠面板', content: accordionContent },
-  { key: 'tokens', title: '折叠面板', content: accordionContent },
-  { key: 'components', title: '折叠面板', content: accordionContent },
-  { key: 'patterns', title: '折叠面板', content: accordionContent },
-  { key: 'disabled', title: '折叠面板', content: accordionContent, disabled: true },
-]
 
 const alertTypes: VisAlertType[] = ['info', 'primary', 'success', 'warning', 'danger']
 const avatarTypes = ['image', 'icon', 'text'] as const
@@ -1098,8 +1080,44 @@ const sidebarGroups: SidebarGroup[] = [
   },
 ]
 
+const sidebarGroupZhLabels: Record<string, string> = {
+  Documentation: '文档',
+  Primitives: '基础规范',
+  'Shared Components': '通用组件',
+  'Code Experience': '代码体验',
+  'Application Components': '业务组件',
+  'AI components': 'AI 组件',
+}
+
 const currentPageIndex = computed(() => pages.findIndex((page) => page.id === activePage.value))
 const currentPage = computed(() => pages[currentPageIndex.value] ?? pages[0])
+const currentSidebarGroup = computed(() =>
+  sidebarGroups.find((group) => group.items.some((item) => item.page === activePage.value)),
+)
+const currentGroupFirstPage = computed<DemoPageId | null>(() => {
+  const firstItem = currentSidebarGroup.value?.items.find((item) => item.page && item.page !== 'icons')
+  return (firstItem?.page as DemoPageId | undefined) ?? null
+})
+const contentBreadcrumbItems = computed<VisBreadcrumbItem[]>(() => {
+  const list: VisBreadcrumbItem[] = [{ label: '首页' }]
+  if (currentSidebarGroup.value) {
+    list.push({
+      label: sidebarGroupZhLabels[currentSidebarGroup.value.title] ?? currentSidebarGroup.value.title,
+    })
+  }
+  list.push({
+    label: currentPage.value.subtitle,
+    active: true,
+  })
+  return list
+})
+
+function handleContentBreadcrumbClick(_item: VisBreadcrumbItem, index: number): void {
+  // index 0 为 首页（Introduction 页面暂未实现，先不定位）
+  if (index === 1 && currentGroupFirstPage.value) {
+    navigateToDemoPage(currentGroupFirstPage.value)
+  }
+}
 const activeMarkdownDoc = computed<string | null>(
   () => markdownDocPages[`./docs/pages/${activePage.value}.md`] ?? null,
 )
@@ -1117,7 +1135,6 @@ function navigateToDemoPage(pageId: DemoPageId): void {
 }
 const themeToggleIcon = computed(() => (theme.value === 'light' ? 'sun' : 'moon-star'))
 const themeToggleLabel = computed(() => (theme.value === 'light' ? '切换到暗色模式' : '切换到亮色模式'))
-const densityToggleLabel = computed(() => (density.value === 'default' ? '切换到紧凑密度' : '切换到默认密度'))
 
 const apiTables: Record<DemoPageId, ApiRow[]> = {
   filter: filterApi,
@@ -1271,6 +1288,13 @@ const apiTables: Record<DemoPageId, ApiRow[]> = {
     },
   ],
   alert: [
+    {
+      visionApi: 'modelValue',
+      elementApi: '无直接对应',
+      description: '控制提示显隐状态，支持 v-model 双向绑定。',
+      type: 'boolean',
+      defaultValue: 'true',
+    },
     {
       visionApi: 'type',
       elementApi: 'type',
@@ -6057,9 +6081,19 @@ const visionEventTables: Record<DemoPageId, ApiDisplayRow[]> = {
   ],
   alert: [
     {
+      api: 'update:modelValue',
+      description: '提示显隐状态变化时触发，用于 v-model 双向绑定。',
+      type: '(value: boolean) => void',
+    },
+    {
       api: 'close',
       description: '点击默认关闭按钮时触发。',
       type: '(event: MouseEvent) => void',
+    },
+    {
+      api: 'after-leave',
+      description: '关闭过渡动效完全结束后触发。',
+      type: '() => void',
     },
     {
       api: 'ignore',
@@ -7410,8 +7444,8 @@ function toggleTheme() {
   theme.value = theme.value === 'light' ? 'dark' : 'light'
 }
 
-function toggleDensity() {
-  density.value = density.value === 'default' ? 'compact' : 'default'
+function openGithubRepo() {
+  window.open('https://github.com/ZhugePapa/VisionDesignSystem', '_blank', 'noopener,noreferrer')
 }
 
 async function submitFormDemo(): Promise<void> {
@@ -7518,8 +7552,7 @@ function collectTocItems(): void {
         usedIds.add(id)
       }
 
-      const isSub =
-        element.tagName === 'H3' && !element.classList.contains('doc-api__major-title')
+      const isSub = element.tagName === 'H3'
 
       collected.push({
         value: id,
@@ -7707,21 +7740,11 @@ onBeforeUnmount(() => {
           <span class="brand-mark" aria-hidden="true" v-html="logoSvg" />
           <div class="brand-heading">
             <strong>Vision Design System</strong>
-            <VisBadge color="grey" size="sm" :label="`v${CURRENT_VERSION}`" />
+            <VisTag size="sm" :label="`v${CURRENT_VERSION}`" />
           </div>
         </div>
 
         <div class="docs-topbar-actions">
-          <VisButton
-            variant="secondary"
-            size="md"
-            prefix
-            icon-name="distribute-spacing-vertical"
-            :aria-label="densityToggleLabel"
-            @click="toggleDensity"
-          >
-            {{ density === 'default' ? '默认密度' : '紧凑密度' }}
-          </VisButton>
           <VisButton
             class="docs-theme-button"
             variant="secondary"
@@ -7730,15 +7753,28 @@ onBeforeUnmount(() => {
             :label="themeToggleLabel"
             @click="toggleTheme"
           />
-          <a
+          <VisButton
             class="docs-github-button"
-            href="https://github.com/ZhugePapa/VisionDesignSystem"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="在 GitHub 打开 Vision Design System"
+            variant="secondary"
+            icon-only
+            label="在 GitHub 打开 Vision Design System"
+            @click="openGithubRepo"
           >
-            <img :src="githubIconUrl" alt="" aria-hidden="true">
-          </a>
+            <template #icon>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 20 20"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M10 1.25C5.16562 1.25 1.25 5.16562 1.25 10C1.25 13.8719 3.75469 17.1422 7.23281 18.3016C7.67031 18.3781 7.83437 18.1156 7.83437 17.8859C7.83437 17.6781 7.82344 16.9891 7.82344 16.2563C5.625 16.6609 5.05625 15.7203 4.88125 15.2281C4.78281 14.9766 4.35625 14.2 3.98438 13.9922C3.67812 13.8281 3.24062 13.4234 3.97344 13.4125C4.6625 13.4016 5.15469 14.0469 5.31875 14.3094C6.10625 15.6328 7.36406 15.2609 7.86719 15.0313C7.94375 14.4625 8.17344 14.0797 8.425 13.8609C6.47812 13.6422 4.44375 12.8875 4.44375 9.54062C4.44375 8.58906 4.78281 7.80156 5.34063 7.18906C5.25313 6.97031 4.94687 6.07344 5.42812 4.87031C5.42812 4.87031 6.16094 4.64063 7.83437 5.76719C8.53437 5.57031 9.27813 5.47187 10.0219 5.47187C10.7656 5.47187 11.5094 5.57031 12.2094 5.76719C13.8828 4.62969 14.6156 4.87031 14.6156 4.87031C15.0969 6.07344 14.7906 6.97031 14.7031 7.18906C15.2609 7.80156 15.6 8.57812 15.6 9.54062C15.6 12.8984 13.5547 13.6422 11.6078 13.8609C11.925 14.1344 12.1984 14.6594 12.1984 15.4797C12.1984 16.65 12.1875 17.5906 12.1875 17.8859C12.1875 18.1156 12.3516 18.3891 12.7891 18.3016C14.5261 17.7152 16.0355 16.5988 17.1048 15.1096C18.1741 13.6204 18.7495 11.8333 18.75 10C18.75 5.16562 14.8344 1.25 10 1.25Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </template>
+          </VisButton>
         </div>
       </header>
 
@@ -7811,6 +7847,14 @@ onBeforeUnmount(() => {
         >
           <div class="docs-stage" :class="{ 'has-toc': tocItems.length > 0 }">
             <article ref="contentRef" class="content" :class="{ 'is-markdown-doc': Boolean(activeMarkdownDoc) }">
+            <VisBreadcrumb
+              class="content-breadcrumb"
+              type="link"
+              size="md"
+              separator="arrow"
+              :items="contentBreadcrumbItems"
+              @click="handleContentBreadcrumbClick"
+            />
             <DocMarkdownPage
               v-if="activeMarkdownDoc"
               :page-id="activePage"
@@ -7878,7 +7922,6 @@ onBeforeUnmount(() => {
 
               <FilterDemo v-else-if="activePage === 'filter'" />
               <ConditionGroupDemo v-else-if="activePage === 'condition-group'" />
-              <AccordionDemo v-else-if="activePage === 'accordion'" />
               <AlertDemo v-else-if="activePage === 'alert'" />
 
               <div v-else-if="activePage === 'button'" class="button-demo">
@@ -10030,10 +10073,10 @@ onBeforeUnmount(() => {
 
             <section v-if="activePage !== 'changelog'" class="api-section" aria-label="组件 API">
               <div v-if="currentVisionApiSections.length > 0" class="api-section__major">
-                <h3 class="api-section__title ld-heading-h3">Vision API</h3>
+                <h3 class="api-section__title ld-heading-h4">Vision API</h3>
 
                 <div v-for="section in currentVisionApiSections" :key="section.title" class="api-section__group">
-                  <h4 class="api-section__subtitle ld-heading-h4">{{ section.title }}</h4>
+                  <h4 class="api-section__subtitle ld-heading-h5">{{ section.title }}</h4>
                   <div class="api-table-wrap">
                     <table class="api-table">
                       <colgroup>
@@ -10068,10 +10111,10 @@ onBeforeUnmount(() => {
               </div>
 
               <div v-if="currentElementApiSections.length > 0" class="api-section__major">
-                <h3 class="api-section__title ld-heading-h3">Element API</h3>
+                <h3 class="api-section__title ld-heading-h4">Element API</h3>
 
                 <div v-for="section in currentElementApiSections" :key="section.title" class="api-section__group">
-                  <h4 class="api-section__subtitle ld-heading-h4">{{ section.title }}</h4>
+                  <h4 class="api-section__subtitle ld-heading-h5">{{ section.title }}</h4>
                   <div class="api-table-wrap">
                     <table class="api-table">
                       <colgroup>
@@ -10189,7 +10232,7 @@ onBeforeUnmount(() => {
   color: var(--shell-text-primary);
   font-family: var(--font-family-heading);
   font-size: var(--font-heading-h4-size);
-  font-weight: 500;
+  font-weight: var(--font-weight-semibold);
   line-height: var(--font-heading-h4-line-height);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -10217,39 +10260,6 @@ onBeforeUnmount(() => {
 .docs-theme-button,
 .docs-github-button {
   flex: 0 0 auto;
-}
-
-.docs-github-button {
-  box-sizing: border-box;
-  inline-size: var(--space-32);
-  block-size: var(--space-32);
-  border-radius: var(--radius-sm);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-bg-surface);
-  box-shadow: inset 0 0 0 1px var(--color-border-default);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .docs-github-button:hover {
-    background: var(--color-bg-tertiary);
-  }
-}
-
-.docs-github-button:active {
-  background: var(--color-bg-quaternary);
-}
-
-.docs-github-button:focus-visible {
-  outline: var(--focus-outline-width) solid var(--focus-outline);
-  outline-offset: var(--focus-outline-offset);
-}
-
-.docs-github-button img {
-  inline-size: var(--space-20);
-  block-size: var(--space-20);
-  display: block;
 }
 
 .docs-body {
@@ -10347,8 +10357,9 @@ onBeforeUnmount(() => {
 .menu-group span {
   min-inline-size: 0;
   overflow: hidden;
+  font-family: var(--font-family-text);
   font-size: var(--font-text-sm-size);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   line-height: var(--font-text-sm-line-height);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -10423,8 +10434,9 @@ onBeforeUnmount(() => {
   inline-size: 208px;
   overflow: hidden;
   color: var(--shell-text-primary);
+  font-family: var(--font-family-text);
   font-size: var(--font-text-md-size);
-  font-weight: 500;
+  font-weight: var(--font-weight-semibold);
   line-height: var(--font-text-md-line-height);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -10459,7 +10471,9 @@ onBeforeUnmount(() => {
   inline-size: 208px;
   overflow: hidden;
   color: var(--shell-text-tertiary);
+  font-family: var(--font-family-text);
   font-size: var(--font-text-sm-size);
+  font-weight: var(--font-weight-regular);
   line-height: var(--font-text-sm-line-height);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -10505,6 +10519,10 @@ onBeforeUnmount(() => {
   padding: var(--space-40) 0;
 }
 
+.content-breadcrumb {
+  margin-block-end: var(--space-16);
+}
+
 .docs-toc {
   position: sticky;
   inset-block-start: var(--space-40);
@@ -10531,7 +10549,7 @@ onBeforeUnmount(() => {
 }
 
 .docs-toc__label.is-sub {
-  padding-inline-start: var(--space-8);
+  padding-inline-start: var(--space-12);
 }
 
 .content :deep([tabindex='-1']:focus:not(:focus-visible)) {
@@ -10558,8 +10576,9 @@ onBeforeUnmount(() => {
 .content-title {
   margin: 0;
   color: var(--shell-text-primary);
+  font-family: var(--font-family-heading);
   font-size: var(--font-heading-h2-size);
-  font-weight: 500;
+  font-weight: var(--font-weight-semibold);
   line-height: var(--font-heading-h2-line-height);
 }
 
@@ -11128,7 +11147,6 @@ onBeforeUnmount(() => {
   .rate-demo,
   .tag-demo,
 .breadcrumb-demo,
-.accordion-demo,
 .alert-demo,
 .input-number-demo,
 .input-search-box-demo,
@@ -11934,14 +11952,6 @@ onBeforeUnmount(() => {
   column-gap: 88px;
   align-items: flex-start;
   min-block-size: 452px;
-}
-
-.accordion-demo {
-  align-items: start;
-}
-
-.accordion-demo :deep(.vis-accordion) {
-  max-inline-size: 100%;
 }
 
 .alert-demo {

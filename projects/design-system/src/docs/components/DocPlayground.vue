@@ -23,6 +23,7 @@ const props = withDefaults(
 
 const slots = useSlots()
 const hasControls = computed(() => Boolean(slots.controls))
+const hasDescription = computed(() => Boolean(slots.description))
 
 const stageInnerStyle = computed<Record<string, string>>(() => {
   if (props.maxWidth === 'none') {
@@ -39,10 +40,6 @@ const stageInnerStyle = computed<Record<string, string>>(() => {
 
 <template>
   <div class="doc-playground">
-    <div v-if="hasControls" class="doc-playground__controls">
-      <slot name="controls" />
-    </div>
-
     <div
       class="doc-playground__stage"
       :class="[`align-${align}`, { 'is-padded': padded }]"
@@ -50,6 +47,13 @@ const stageInnerStyle = computed<Record<string, string>>(() => {
       <div class="doc-playground__stage-inner" :style="stageInnerStyle">
         <slot />
       </div>
+      <p v-if="hasDescription" class="doc-playground__desc">
+        <slot name="description" />
+      </p>
+    </div>
+
+    <div v-if="hasControls" class="doc-playground__controls">
+      <slot name="controls" />
     </div>
   </div>
 </template>
@@ -64,13 +68,13 @@ const stageInnerStyle = computed<Record<string, string>>(() => {
 
 .doc-playground__controls {
   flex: 0 0 auto;
-  border-block-end: 1px solid var(--color-border-default);
-  padding: var(--space-12) var(--space-20);
+  padding: 0 var(--space-20) var(--space-24);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-12) var(--space-20);
-  background: var(--color-bg-surface);
+  justify-content: center;
+  gap: var(--space-8);
+  background: transparent;
 }
 
 .doc-playground__stage {
@@ -91,6 +95,19 @@ const stageInnerStyle = computed<Record<string, string>>(() => {
   box-sizing: border-box;
   inline-size: 100%;
   margin-inline: auto;
+}
+
+.doc-playground__desc {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 560px;
+  min-block-size: calc(var(--font-text-sm-line-height) * 2);
+  margin: var(--space-16) auto 0;
+  padding-inline: var(--space-24);
+  color: var(--color-text-tertiary);
+  font-size: var(--font-text-sm-size);
+  line-height: var(--font-text-sm-line-height);
+  text-align: center;
 }
 
 .doc-playground__stage.is-padded .doc-playground__stage-inner {

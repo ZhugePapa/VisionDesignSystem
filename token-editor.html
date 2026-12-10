@@ -2316,41 +2316,56 @@
  */
 
 :root {
-  --font-family-heading: 'Alibaba PuHuiTi 3.0';
-  --font-family-text: 'Alibaba PuHuiTi 3.0';
-  --font-family-sans: var(--font-family-text), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-family-data: 'Plus Jakarta Sans', var(--font-family-sans);
-  --font-family-mono: Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  --font-family-sans:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Helvetica Neue',
+    Arial, sans-serif;
+  --font-family-heading:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Helvetica Neue',
+    Arial, sans-serif;
+  --font-family-text: var(--font-family-sans);
+  --font-family-data: var(--font-family-sans);
+  --font-family-mono:
+    ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Monaco, Consolas,
+    'Liberation Mono', 'Courier New', monospace;
   --font-text-sm-size: 12px;
-  --font-text-sm-line-height: 18px;
+  --font-text-sm-line-height: 20px;
   --font-text-md-size: 14px;
-  --font-text-md-line-height: 20px;
+  --font-text-md-line-height: 22px;
   --font-text-lg-size: 16px;
-  --font-text-lg-line-height: 22px;
+  --font-text-lg-line-height: 24px;
   --font-heading-h6-size: 16px;
-  --font-heading-h6-line-height: 22px;
+  --font-heading-h6-line-height: 24px;
   --font-heading-h5-size: 18px;
-  --font-heading-h5-line-height: 24px;
+  --font-heading-h5-line-height: 26px;
   --font-heading-h4-size: 20px;
-  --font-heading-h4-line-height: 28px;
+  --font-heading-h4-line-height: 30px;
   --font-heading-h3-size: 22px;
-  --font-heading-h3-line-height: 30px;
+  --font-heading-h3-line-height: 34px;
   --font-heading-h2-size: 24px;
-  --font-heading-h2-line-height: 32px;
-  --font-heading-h1-size: 28px;
-  --font-heading-h1-line-height: 36px;
+  --font-heading-h2-line-height: 36px;
+  --font-heading-h1-size: 32px;
+  --font-heading-h1-line-height: 48px;
   --font-data-display-lg-size: 16px;
-  --font-data-display-lg-line-height: 22px;
+  --font-data-display-lg-line-height: 24px;
   --font-data-display-xl-size: 24px;
-  --font-data-display-xl-line-height: 32px;
+  --font-data-display-xl-line-height: 36px;
   --font-data-display-xxl-size: 32px;
-  --font-data-display-xxl-line-height: 44px;
-  --font-data-display-xxxl-size: 48px;
+  --font-data-display-xxl-line-height: 48px;
+  --font-data-display-xxxl-size: 40px;
   --font-data-display-xxxl-line-height: 64px;
   --font-code-sm-size: 12px;
-  --font-code-sm-line-height: 18px;
+  --font-code-sm-line-height: 20px;
   --font-code-md-size: 14px;
-  --font-code-md-line-height: 20px;
+  --font-code-md-line-height: 22px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-tracking-display: -0.02em;
+  --font-tracking-body: 0;
+  --font-field-size: var(--font-text-md-size);
+  --font-field-floor: 0px;
 
   --primitive-red-50: #fcf3f1;
   --primitive-red-100: #f8dddb;
@@ -2486,8 +2501,8 @@
   --primitive-grey-800: #48484e;
   --primitive-grey-900: #2f3035;
   --primitive-grey-925: #202124;
-  --primitive-grey-950: #1a1a1c;
-  --primitive-grey-975: #101112;
+  --primitive-grey-950: #19191b;
+  --primitive-grey-975: #0b0c0d;
   --primitive-alpha-white-0: rgba(255, 255, 255, 0);
   --primitive-alpha-white-5: rgba(255, 255, 255, 0.05);
   --primitive-alpha-white-10: rgba(255, 255, 255, 0.1);
@@ -2631,18 +2646,22 @@
   --shadow-brand-sm: 0px 4px 10px 0px rgba(11, 77, 224, 0.24), 0px 0px 2px 0px rgba(11, 77, 224, 0.24);
   --shadow-brand-md: 0px 8px 20px -1px rgba(11, 77, 224, 0.24), 0px 0px 3px 0px rgba(11, 77, 224, 0.24);
   --shadow-brand-lg: 0px 12px 30px -2px rgba(11, 77, 224, 0.24), 0px 0px 4px 0px rgba(11, 77, 224, 0.24);
-  --focus-ring-brand: 0px 0px 0px 2px var(--color-effect-focus-ring-bg), 0px 0px 0px 4px var(--color-effect-focus-ring-brand);
-  --focus-ring-danger: 0px 0px 0px 2px var(--color-effect-focus-ring-bg), 0px 0px 0px 4px var(--color-effect-focus-ring-danger);
-  --focus-ring-field-brand: 0px 0px 0px 3px color-mix(in oklab, var(--color-fg-brand-primary) 18%, transparent);
-  --focus-ring-field-danger: 0px 0px 0px 3px color-mix(in oklab, var(--color-fg-danger-primary) 18%, transparent);
+  --focus-outline: var(--color-effect-focus-ring-brand);
+  --focus-outline-danger: var(--color-effect-focus-ring-danger);
   --focus-outline-width: 2px;
   --focus-outline-offset: 2px;
+  --focus-field-ring-brand: none;
+  --focus-field-ring-danger: none;
+  /* @deprecated 向下兼容旧焦点环令牌，新组件请统一使用 --focus-outline-* / --focus-field-ring-* */
+  --focus-ring-brand: 0px 0px 0px 2px var(--color-effect-focus-ring-bg), 0px 0px 0px 4px var(--color-effect-focus-ring-brand);
+  --focus-ring-danger: 0px 0px 0px 2px var(--color-effect-focus-ring-bg), 0px 0px 0px 4px var(--color-effect-focus-ring-danger);
+  --focus-ring-field-brand: none;
+  --focus-ring-field-danger: none;
 
-  --duration-instant: 100ms;
   --duration-fast: 150ms;
   --duration-standard: 200ms;
-  --duration-considered: 320ms;
-  --duration-spring: 420ms;
+  --duration-considered: 300ms;
+  --duration-spring: 450ms;
   --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
@@ -2654,6 +2673,13 @@
     0.9747, 0.979, 0.9826, 0.9857, 0.9882, 0.9902, 0.992, 0.9934,
     0.9946, 0.9955, 0.9963, 1
   );
+}
+
+@media (max-width: 640px) {
+  :root {
+    --font-field-size: 16px;
+    --font-field-floor: 16px;
+  }
 }
 
 :root,
@@ -2672,8 +2698,8 @@
 }
 
 :root[data-font-mode="serif"] {
-  --font-family-heading: 'Noto Serif SC';
-  --font-family-text: 'Alibaba PuHuiTi 3.0';
+  --font-family-heading: 'Songti SC', 'STSong', 'SimSun', Georgia, 'Times New Roman', serif;
+  --font-family-text: var(--font-family-sans);
 }
 
 :root,
@@ -2688,7 +2714,7 @@
   --color-bg-secondary: var(--primitive-grey-25);
   --color-bg-quaternary: var(--primitive-grey-100);
   --color-component-button-border-split: var(--primitive-alpha-white-30);
-  --color-text-primary: var(--primitive-grey-950);
+  --color-text-primary: var(--primitive-grey-975);
   --color-text-secondary: var(--primitive-grey-800);
   --color-text-tertiary: var(--primitive-grey-500);
   --color-fg-brand-primary: var(--primitive-blue-500);
@@ -2750,6 +2776,16 @@
   --color-effect-focus-ring-bg: var(--primitive-grey-0);
   --color-effect-focus-ring-brand: var(--primitive-blue-300);
   --color-effect-focus-ring-danger: var(--primitive-red-300);
+  --color-control-on: var(--color-fg-brand-primary);
+  --color-control-glyph: var(--color-text-white);
+  --color-control-track: var(--color-fg-disabled);
+  --color-control-track-hover: var(--color-border-strong);
+  --color-control-thumb: var(--color-bg-surface);
+  --color-control-thumb-on: var(--color-bg-surface);
+  --color-scrollbar-track: transparent;
+  --color-scrollbar-thumb: var(--primitive-grey-200);
+  --color-scrollbar-thumb-hover: var(--primitive-grey-300);
+  color-scheme: light;
 }
 
 :root[data-theme="dark"],
@@ -2897,6 +2933,16 @@
   --color-effect-focus-ring-bg: var(--primitive-grey-975);
   --color-effect-focus-ring-brand: var(--primitive-blue-300);
   --color-effect-focus-ring-danger: var(--primitive-red-300);
+  --color-control-on: var(--color-fg-brand-primary);
+  --color-control-glyph: var(--color-text-white);
+  --color-control-track: var(--color-fg-disabled);
+  --color-control-track-hover: var(--color-border-strong);
+  --color-control-thumb: var(--color-text-white);
+  --color-control-thumb-on: var(--color-text-white);
+  --color-scrollbar-track: transparent;
+  --color-scrollbar-thumb: var(--primitive-grey-700);
+  --color-scrollbar-thumb-hover: var(--primitive-grey-600);
+  color-scheme: dark;
 }
 
 /* GitHub/Primer syntax roles derived from the active theme's utility palette. */
@@ -2905,19 +2951,21 @@
 [data-theme="light"],
 :root[data-theme="dark"],
 [data-theme="dark"] {
-  --color-syntax-comment: var(--color-fg-secondary);
+  --color-syntax-comment: var(--color-text-tertiary);
   --color-syntax-keyword: var(--utility-red-500);
-  --color-syntax-keyword: color-mix(in srgb, var(--utility-red-500) 80%, var(--color-text-primary) 20%);
+  --color-syntax-keyword: color-mix(in oklab, var(--utility-red-500) 80%, var(--color-text-primary) 20%);
   --color-syntax-constant: var(--utility-blue-500);
-  --color-syntax-constant: color-mix(in srgb, var(--utility-blue-500) 90%, var(--color-text-primary) 10%);
+  --color-syntax-constant: color-mix(in oklab, var(--utility-blue-500) 90%, var(--color-text-primary) 10%);
+  --color-syntax-type: var(--utility-cyan-500);
+  --color-syntax-type: color-mix(in oklab, var(--utility-cyan-500) 80%, var(--color-text-primary) 20%);
   --color-syntax-entity: var(--utility-purple-500);
-  --color-syntax-entity: color-mix(in srgb, var(--utility-purple-500) 85%, var(--color-text-primary) 15%);
-  --color-syntax-string: var(--utility-blue-500);
-  --color-syntax-string: color-mix(in srgb, var(--utility-blue-500) 80%, var(--color-text-primary) 20%);
+  --color-syntax-entity: color-mix(in oklab, var(--utility-purple-500) 85%, var(--color-text-primary) 15%);
+  --color-syntax-string: var(--utility-aqua-500);
+  --color-syntax-string: color-mix(in oklab, var(--utility-aqua-500) 75%, var(--color-text-primary) 25%);
   --color-syntax-variable: var(--utility-orange-500);
-  --color-syntax-variable: color-mix(in srgb, var(--utility-orange-500) 65%, var(--color-text-primary) 35%);
+  --color-syntax-variable: color-mix(in oklab, var(--utility-orange-500) 65%, var(--color-text-primary) 35%);
   --color-syntax-tag: var(--utility-green-500);
-  --color-syntax-tag: color-mix(in srgb, var(--utility-green-500) 65%, var(--color-text-primary) 35%);
+  --color-syntax-tag: color-mix(in oklab, var(--utility-green-500) 65%, var(--color-text-primary) 35%);
   --color-syntax-default: var(--color-text-secondary);
 }
 
@@ -2940,98 +2988,104 @@
 .ld-heading-h4,
 .ld-heading-h5,
 .ld-heading-h6 {
-  font-family: var(--font-family-heading), var(--font-family-sans);
-  letter-spacing: 0;
+  font-family: var(--font-family-heading);
+  letter-spacing: var(--font-tracking-body);
 }
 
 .ld-text-sm-regular {
   font-size: var(--font-text-sm-size);
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
   line-height: var(--font-text-sm-line-height);
 }
 
 .ld-text-sm-medium {
   font-size: var(--font-text-sm-size);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   line-height: var(--font-text-sm-line-height);
 }
 
 .ld-text-sm-semibold {
   font-size: var(--font-text-sm-size);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   line-height: var(--font-text-sm-line-height);
 }
 
 .ld-text-md-regular {
   font-size: var(--font-text-md-size);
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
   line-height: var(--font-text-md-line-height);
 }
 
 .ld-text-md-medium {
   font-size: var(--font-text-md-size);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   line-height: var(--font-text-md-line-height);
 }
 
 .ld-text-md-semibold {
   font-size: var(--font-text-md-size);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   line-height: var(--font-text-md-line-height);
 }
 
 .ld-text-lg-regular {
   font-size: var(--font-text-lg-size);
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
   line-height: var(--font-text-lg-line-height);
 }
 
 .ld-text-lg-medium {
   font-size: var(--font-text-lg-size);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   line-height: var(--font-text-lg-line-height);
 }
 
 .ld-text-lg-semibold {
   font-size: var(--font-text-lg-size);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   line-height: var(--font-text-lg-line-height);
 }
 
 .ld-heading-h6 {
   font-size: var(--font-heading-h6-size);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   line-height: var(--font-heading-h6-line-height);
 }
 
 .ld-heading-h5 {
   font-size: var(--font-heading-h5-size);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   line-height: var(--font-heading-h5-line-height);
 }
 
 .ld-heading-h4 {
   font-size: var(--font-heading-h4-size);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   line-height: var(--font-heading-h4-line-height);
 }
 
 .ld-heading-h3 {
   font-size: var(--font-heading-h3-size);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   line-height: var(--font-heading-h3-line-height);
+  letter-spacing: var(--font-tracking-display);
+  text-wrap: balance;
 }
 
 .ld-heading-h2 {
   font-size: var(--font-heading-h2-size);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   line-height: var(--font-heading-h2-line-height);
+  letter-spacing: var(--font-tracking-display);
+  text-wrap: balance;
 }
 
 .ld-heading-h1 {
   font-size: var(--font-heading-h1-size);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   line-height: var(--font-heading-h1-line-height);
+  letter-spacing: var(--font-tracking-display);
+  text-wrap: balance;
 }
 
 .ld-data-display-lg,
@@ -3039,8 +3093,9 @@
 .ld-data-display-xxl,
 .ld-data-display-xxxl {
   font-family: var(--font-family-data);
-  font-weight: 700;
-  letter-spacing: 0;
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--font-tracking-display);
 }
 
 .ld-data-display-lg {
@@ -3066,8 +3121,9 @@
 .ld-code-sm,
 .ld-code-md {
   font-family: var(--font-family-mono);
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
   letter-spacing: 0;
+  font-variant-ligatures: none;
 }
 
 .ld-code-sm {
@@ -3634,11 +3690,11 @@
   --el-transfer-panel-header-height: 40px;
   --el-transfer-panel-width: 200px;
   --el-transition-all: all var(--el-transition-duration) var(--el-transition-function-ease-in-out-bezier);
-  --el-transition-border: border-color var(--el-transition-duration-fast) var(--el-transition-function-ease-in-out-bezier);
-  --el-transition-box-shadow: box-shadow var(--el-transition-duration-fast) var(--el-transition-function-ease-in-out-bezier);
-  --el-transition-color: color var(--el-transition-duration-fast) var(--el-transition-function-ease-in-out-bezier);
-  --el-transition-duration: var(--duration-fast);
-  --el-transition-duration-fast: var(--duration-instant);
+  --el-transition-border: border-color var(--el-transition-duration-fast) var(--el-transition-function-fast-bezier);
+  --el-transition-box-shadow: box-shadow var(--el-transition-duration-fast) var(--el-transition-function-fast-bezier);
+  --el-transition-color: color var(--el-transition-duration-fast) var(--el-transition-function-fast-bezier);
+  --el-transition-duration: var(--duration-standard);
+  --el-transition-duration-fast: var(--duration-fast);
   --el-transition-fade: opacity var(--el-transition-duration) var(--el-transition-function-fast-bezier);
   --el-transition-fade-linear: opacity var(--el-transition-duration-fast) linear;
   --el-transition-function-ease-in-out-bezier: var(--ease-in-out);

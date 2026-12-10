@@ -26,27 +26,30 @@
   --font-heading-h6-size: 16px;
   --font-heading-h6-line-height: 24px;
   --font-heading-h5-size: 18px;
-  --font-heading-h5-line-height: 28px;
+  --font-heading-h5-line-height: 26px;
   --font-heading-h4-size: 20px;
-  --font-heading-h4-line-height: 32px;
+  --font-heading-h4-line-height: 30px;
   --font-heading-h3-size: 22px;
-  --font-heading-h3-line-height: 36px;
+  --font-heading-h3-line-height: 34px;
   --font-heading-h2-size: 24px;
-  --font-heading-h2-line-height: 40px;
-  --font-heading-h1-size: 28px;
+  --font-heading-h2-line-height: 36px;
+  --font-heading-h1-size: 32px;
   --font-heading-h1-line-height: 48px;
   --font-data-display-lg-size: 16px;
   --font-data-display-lg-line-height: 24px;
   --font-data-display-xl-size: 24px;
   --font-data-display-xl-line-height: 36px;
-  --font-data-display-xxl-size: 28px;
+  --font-data-display-xxl-size: 32px;
   --font-data-display-xxl-line-height: 48px;
-  --font-data-display-xxxl-size: 32px;
-  --font-data-display-xxxl-line-height: 60px;
+  --font-data-display-xxxl-size: 40px;
+  --font-data-display-xxxl-line-height: 64px;
   --font-code-sm-size: 12px;
   --font-code-sm-line-height: 20px;
   --font-code-md-size: 14px;
   --font-code-md-line-height: 22px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
   --font-tracking-display: -0.02em;
   --font-tracking-body: 0;
   --font-field-size: var(--font-text-md-size);
@@ -173,21 +176,21 @@
   --primitive-pink-800: #5f264c;
   --primitive-pink-900: #3b1f35;
   --primitive-grey-0: #ffffff;
-  --primitive-grey-12: #fbfbfc;
-  --primitive-grey-25: #f8f9fa;
-  --primitive-grey-50: #f2f3f4;
-  --primitive-grey-100: #eaebec;
-  --primitive-grey-200: #d3d4d6;
-  --primitive-grey-300: #bdbec2;
-  --primitive-grey-400: #a7a9ad;
-  --primitive-grey-500: #919399;
-  --primitive-grey-600: #797a80;
-  --primitive-grey-700: #606267;
-  --primitive-grey-800: #48484e;
-  --primitive-grey-900: #2f3035;
-  --primitive-grey-925: #202124;
-  --primitive-grey-950: #19191b;
-  --primitive-grey-975: #0b0c0d;
+  --primitive-grey-12: #fafafb;
+  --primitive-grey-25: #f7f8f9;
+  --primitive-grey-50: #eff0f1;
+  --primitive-grey-100: #E3e4e6;
+  --primitive-grey-200: #CACBCE;
+  --primitive-grey-300: #AFB1B6;
+  --primitive-grey-400: #95979D;
+  --primitive-grey-500: #7A7D85;
+  --primitive-grey-600: #64676D;
+  --primitive-grey-700: #4E5055;
+  --primitive-grey-800: #383A3D;
+  --primitive-grey-900: #222325;
+  --primitive-grey-925: #171819;
+  --primitive-grey-950: #121313;
+  --primitive-grey-975: #0d0e0e;
   --primitive-alpha-white-0: rgba(255, 255, 255, 0);
   --primitive-alpha-white-5: rgba(255, 255, 255, 0.05);
   --primitive-alpha-white-10: rgba(255, 255, 255, 0.1);
@@ -323,12 +326,12 @@
   --gradient-ai-10: linear-gradient(61deg, #ecfaff 0%, #f1f4ff 20%, #f6eefe 40%, #fceaf9 60%, #ffe9f4 80%, #ffebef 100%);
 
   --effect-backdrop-blur: blur(4px);
-  --shadow-default-xs: 0px 1px 2px 0px rgba(16, 17, 18, 0.05);
-  --shadow-default-sm: 0px 4px 10px 0px rgba(16, 17, 18, 0.05), 0px 0px 2px 0px rgba(16, 17, 18, 0.05);
+  --shadow-default-xs: 0px 2px 4px -1px rgba(16, 17, 18, 0.05);
+  --shadow-default-sm: 0px 4px 10px -1px rgba(16, 17, 18, 0.05), 0px 0px 2px 0px rgba(16, 17, 18, 0.05);
   --shadow-default-md: 0px 8px 20px -1px rgba(16, 17, 18, 0.05), 0px 0px 3px 0px rgba(16, 17, 18, 0.05);
   --shadow-default-lg: 0px 12px 30px -2px rgba(16, 17, 18, 0.05), 0px 0px 4px 0px rgba(16, 17, 18, 0.05);
-  --shadow-brand-xs: 0px 1px 2px 0px rgba(11, 77, 224, 0.24);
-  --shadow-brand-sm: 0px 4px 10px 0px rgba(11, 77, 224, 0.24), 0px 0px 2px 0px rgba(11, 77, 224, 0.24);
+  --shadow-brand-xs: 0px 2px 4px -1px rgba(11, 77, 224, 0.24);
+  --shadow-brand-sm: 0px 4px 10px -1px rgba(11, 77, 224, 0.24), 0px 0px 2px 0px rgba(11, 77, 224, 0.24);
   --shadow-brand-md: 0px 8px 20px -1px rgba(11, 77, 224, 0.24), 0px 0px 3px 0px rgba(11, 77, 224, 0.24);
   --shadow-brand-lg: 0px 12px 30px -2px rgba(11, 77, 224, 0.24), 0px 0px 4px 0px rgba(11, 77, 224, 0.24);
   --focus-outline: var(--color-effect-focus-ring-brand);
@@ -420,8 +423,8 @@
   --color-text-success-primary: var(--primitive-aqua-500);
   --color-text-warning-primary: var(--primitive-orange-500);
   --color-text-danger-primary: var(--primitive-red-500);
-  --color-border-default: var(--primitive-grey-100);
-  --color-border-strong: var(--primitive-grey-200);
+  --color-border-default: var(--primitive-grey-50);
+  --color-border-strong: var(--primitive-grey-100);
   --color-border-brand: var(--primitive-blue-400);
   --color-border-brand-subtle: var(--primitive-blue-100);
   --color-border-success: var(--primitive-aqua-400);
@@ -679,79 +682,79 @@
 
 .ld-text-sm-regular {
   font-size: var(--font-text-sm-size);
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
   line-height: var(--font-text-sm-line-height);
 }
 
 .ld-text-sm-medium {
   font-size: var(--font-text-sm-size);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   line-height: var(--font-text-sm-line-height);
 }
 
 .ld-text-sm-semibold {
   font-size: var(--font-text-sm-size);
-  font-weight: 500;
+  font-weight: var(--font-weight-semibold);
   line-height: var(--font-text-sm-line-height);
 }
 
 .ld-text-md-regular {
   font-size: var(--font-text-md-size);
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
   line-height: var(--font-text-md-line-height);
 }
 
 .ld-text-md-medium {
   font-size: var(--font-text-md-size);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   line-height: var(--font-text-md-line-height);
 }
 
 .ld-text-md-semibold {
   font-size: var(--font-text-md-size);
-  font-weight: 500;
+  font-weight: var(--font-weight-semibold);
   line-height: var(--font-text-md-line-height);
 }
 
 .ld-text-lg-regular {
   font-size: var(--font-text-lg-size);
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
   line-height: var(--font-text-lg-line-height);
 }
 
 .ld-text-lg-medium {
   font-size: var(--font-text-lg-size);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   line-height: var(--font-text-lg-line-height);
 }
 
 .ld-text-lg-semibold {
   font-size: var(--font-text-lg-size);
-  font-weight: 500;
+  font-weight: var(--font-weight-semibold);
   line-height: var(--font-text-lg-line-height);
 }
 
 .ld-heading-h6 {
   font-size: var(--font-heading-h6-size);
-  font-weight: 500;
+  font-weight: var(--font-weight-semibold);
   line-height: var(--font-heading-h6-line-height);
 }
 
 .ld-heading-h5 {
   font-size: var(--font-heading-h5-size);
-  font-weight: 500;
+  font-weight: var(--font-weight-semibold);
   line-height: var(--font-heading-h5-line-height);
 }
 
 .ld-heading-h4 {
   font-size: var(--font-heading-h4-size);
-  font-weight: 500;
+  font-weight: var(--font-weight-semibold);
   line-height: var(--font-heading-h4-line-height);
 }
 
 .ld-heading-h3 {
   font-size: var(--font-heading-h3-size);
-  font-weight: 500;
+  font-weight: var(--font-weight-semibold);
   line-height: var(--font-heading-h3-line-height);
   letter-spacing: var(--font-tracking-display);
   text-wrap: balance;
@@ -759,7 +762,7 @@
 
 .ld-heading-h2 {
   font-size: var(--font-heading-h2-size);
-  font-weight: 500;
+  font-weight: var(--font-weight-semibold);
   line-height: var(--font-heading-h2-line-height);
   letter-spacing: var(--font-tracking-display);
   text-wrap: balance;
@@ -767,7 +770,7 @@
 
 .ld-heading-h1 {
   font-size: var(--font-heading-h1-size);
-  font-weight: 500;
+  font-weight: var(--font-weight-semibold);
   line-height: var(--font-heading-h1-line-height);
   letter-spacing: var(--font-tracking-display);
   text-wrap: balance;
@@ -778,7 +781,7 @@
 .ld-data-display-xxl,
 .ld-data-display-xxxl {
   font-family: var(--font-family-data);
-  font-weight: 500;
+  font-weight: var(--font-weight-semibold);
   font-variant-numeric: tabular-nums;
   letter-spacing: var(--font-tracking-display);
 }
@@ -806,7 +809,7 @@
 .ld-code-sm,
 .ld-code-md {
   font-family: var(--font-family-mono);
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
   letter-spacing: 0;
   font-variant-ligatures: none;
 }

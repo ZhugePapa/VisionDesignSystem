@@ -47,6 +47,7 @@ const isExpanded = computed(() => {
 const resolvedBorderless = computed(() => props.borderless ?? accordionContext?.borderless.value ?? false)
 const resolvedIcon = computed(() => props.icon ?? accordionContext?.icon.value ?? true)
 const resolvedSize = computed<VisAccordionSize>(() => props.size ?? accordionContext?.size.value ?? 'md')
+const resolvedIconSize = computed(() => (resolvedSize.value === 'lg' ? 20 : 16))
 const resolvedHeadingTag = computed<VisAccordionHeadingTag>(
   () => props.headingTag ?? accordionContext?.headingTag.value ?? 'h3',
 )
@@ -99,8 +100,8 @@ function handleKeydown(event: KeyboardEvent): void {
         <Transition name="vis-accordion-leading">
           <span v-if="hasLeadingVisual" class="vis-accordion-item__leading-icon" aria-hidden="true">
             <slot name="leading" :expanded="isExpanded">
-              <AsyncIcon v-if="iconName" :name="iconName" :size="16" decorative />
-              <File06Icon v-else :size="16" decorative />
+              <AsyncIcon v-if="iconName" :name="iconName" :size="resolvedIconSize" decorative />
+              <File06Icon v-else :size="resolvedIconSize" decorative />
             </slot>
           </span>
         </Transition>
@@ -110,7 +111,7 @@ function handleKeydown(event: KeyboardEvent): void {
         </span>
 
         <span class="vis-accordion-item__indicator" aria-hidden="true">
-          <ChevronDownIcon :size="16" decorative />
+          <ChevronDownIcon :size="resolvedIconSize" decorative />
         </span>
       </button>
     </component>
@@ -233,7 +234,10 @@ function handleKeydown(event: KeyboardEvent): void {
   inline-size: var(--space-16);
   block-size: var(--space-16);
   overflow: hidden;
-  transition: color var(--duration-fast) var(--ease-standard);
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    inline-size var(--duration-standard) var(--ease-standard),
+    block-size var(--duration-standard) var(--ease-standard);
 }
 
 .vis-accordion-leading-enter-active,
@@ -259,7 +263,9 @@ function handleKeydown(event: KeyboardEvent): void {
   transform-origin: center;
   transition:
     transform var(--duration-considered) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard);
+    color var(--duration-fast) var(--ease-standard),
+    inline-size var(--duration-standard) var(--ease-standard),
+    block-size var(--duration-standard) var(--ease-standard);
 }
 
 .vis-accordion-item:is(.is-expanded, [data-state="open"]) .vis-accordion-item__indicator {
@@ -356,6 +362,12 @@ function handleKeydown(event: KeyboardEvent): void {
   padding-block: var(--space-16);
 }
 
+.vis-accordion-item.size-lg .vis-accordion-item__leading-icon,
+.vis-accordion-item.size-lg .vis-accordion-item__indicator {
+  inline-size: var(--space-20);
+  block-size: var(--space-20);
+}
+
 .vis-accordion-item.size-lg .vis-accordion-item__title {
   font-size: var(--font-text-lg-size);
   line-height: var(--font-text-lg-line-height);
@@ -366,11 +378,11 @@ function handleKeydown(event: KeyboardEvent): void {
 }
 
 .vis-accordion-item.size-lg.has-icon .vis-accordion-item__content {
-  padding-inline-start: 44px;
+  padding-inline-start: var(--space-48);
 }
 
 .vis-accordion-item.size-lg.is-borderless.has-icon .vis-accordion-item__content {
-  padding-inline-start: 28px;
+  padding-inline-start: var(--space-32);
 }
 
 .vis-accordion-item.size-lg .vis-accordion-item__typography {
