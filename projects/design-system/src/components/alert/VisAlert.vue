@@ -187,7 +187,7 @@ function onDetail(event: MouseEvent): void {
   padding: var(--space-16);
   display: flex;
   align-items: flex-start;
-  gap: var(--space-8);
+  gap: var(--space-12);
   color: var(--vis-alert-title);
   background: var(--vis-alert-bg);
   font-family: var(--font-family-sans);
@@ -256,6 +256,12 @@ function onDetail(event: MouseEvent): void {
   align-items: center;
   gap: var(--space-8);
   flex: 0 0 auto;
+}
+
+.vis-alert__actions:not(.vis-alert__actions--stacked) {
+  /* Figma 规范：无描述态 actions 外框固定 20px，按钮居中后文字中心
+     恰好与 52px 容器内标题首行的中心（16 + 20/2）对齐 */
+  block-size: var(--space-20);
 }
 
 .vis-alert__actions--stacked {

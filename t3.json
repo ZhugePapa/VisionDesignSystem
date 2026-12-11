@@ -1,0 +1,43 @@
+{
+  "$schema": "https://t3.codes/schema/t3.json",
+  "defaultThreadEnvMode": "worktree",
+  "scripts": [
+    {
+      "name": "安装依赖",
+      "command": "npm install",
+      "icon": "configure",
+      "runOnWorktreeCreate": true,
+      "async": false
+    },
+    {
+      "name": "Dev: Design System",
+      "command": "npm run dev:design-system",
+      "icon": "play"
+    },
+    {
+      "name": "Dev: Application Demo",
+      "command": "npm run dev:application-demo",
+      "icon": "play"
+    },
+    {
+      "name": "类型检查",
+      "command": "npm run typecheck",
+      "icon": "test"
+    },
+    {
+      "name": "状态规范巡检",
+      "command": "npm run lint:states",
+      "icon": "lint"
+    },
+    {
+      "name": "条件组单测",
+      "command": "npm run test:conditions",
+      "icon": "test"
+    },
+    {
+      "name": "构建产物",
+      "command": "npm run build",
+      "icon": "build"
+    }
+  ]
+}
