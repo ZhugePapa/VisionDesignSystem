@@ -44,16 +44,16 @@ const defaultTitleMap: Record<VisAlertType, string> = {
 
 const semanticAlertVarsMap: Record<Exclude<VisAlertType, 'info' | 'primary' | 'danger'>, Record<string, string>> = {
   success: {
-    '--vis-alert-bg': 'var(--color-fg-success-subtle)',
-    '--vis-alert-border': 'var(--color-border-success-subtle)',
-    '--vis-alert-icon': 'var(--color-text-success-primary)',
+    '--vis-alert-bg': 'var(--color-bg-surface)',
+    '--vis-alert-border': 'var(--color-border-default)',
+    '--vis-alert-icon': 'var(--color-fg-success-primary)',
     '--vis-alert-title': 'var(--color-text-success-primary)',
     '--vis-alert-description': 'var(--color-text-success-primary)',
   },
   warning: {
-    '--vis-alert-bg': 'var(--color-fg-warning-subtle)',
-    '--vis-alert-border': 'var(--color-border-warning-subtle)',
-    '--vis-alert-icon': 'var(--color-text-warning-primary)',
+    '--vis-alert-bg': 'var(--color-bg-surface)',
+    '--vis-alert-border': 'var(--color-border-default)',
+    '--vis-alert-icon': 'var(--color-fg-warning-primary)',
     '--vis-alert-title': 'var(--color-text-warning-primary)',
     '--vis-alert-description': 'var(--color-text-warning-primary)',
   },
@@ -65,9 +65,9 @@ const resolvedTitle = computed(() => props.title ?? defaultTitleMap[props.type])
 const alertVars = computed((): Record<string, string> => {
   if (props.type === 'info') {
     return {
-      '--vis-alert-bg': 'var(--color-bg-secondary)',
+      '--vis-alert-bg': 'var(--color-bg-surface)',
       '--vis-alert-border': 'var(--color-border-default)',
-      '--vis-alert-icon': 'var(--color-text-secondary)',
+      '--vis-alert-icon': 'var(--color-fg-secondary)',
       '--vis-alert-title': props.description ? 'var(--color-text-primary)' : 'var(--color-text-secondary)',
       '--vis-alert-description': 'var(--color-text-secondary)',
     }
@@ -75,9 +75,9 @@ const alertVars = computed((): Record<string, string> => {
 
   if (props.type === 'primary') {
     return {
-      '--vis-alert-bg': 'var(--color-fg-brand-subtle)',
-      '--vis-alert-border': 'var(--color-border-brand-subtle)',
-      '--vis-alert-icon': 'var(--color-text-brand-primary)',
+      '--vis-alert-bg': 'var(--color-bg-surface)',
+      '--vis-alert-border': 'var(--color-border-default)',
+      '--vis-alert-icon': 'var(--color-fg-brand-primary)',
       '--vis-alert-title': 'var(--color-text-brand-primary)',
       '--vis-alert-description': 'var(--color-text-brand-primary)',
     }
@@ -85,9 +85,9 @@ const alertVars = computed((): Record<string, string> => {
 
   if (props.type === 'danger') {
     return {
-      '--vis-alert-bg': 'var(--color-fg-danger-subtle)',
-      '--vis-alert-border': 'var(--color-border-danger-subtle)',
-      '--vis-alert-icon': 'var(--color-text-danger-primary)',
+      '--vis-alert-bg': 'var(--color-bg-surface)',
+      '--vis-alert-border': 'var(--color-border-default)',
+      '--vis-alert-icon': 'var(--color-fg-danger-primary)',
       '--vis-alert-title': 'var(--color-text-danger-primary)',
       '--vis-alert-description': 'var(--color-text-danger-primary)',
     }
@@ -117,7 +117,7 @@ function onDetail(event: MouseEvent): void {
     <div
       v-if="modelValue"
       class="vis-alert"
-      :class="[`type-${type}`, { 'has-description': description }]"
+      :class="[`type-${type}`, { 'has-description': description, 'is-closeable': closeable }]"
       :style="alertVars"
       :data-tone="type"
       :role="type === 'danger' ? 'alert' : 'status'"
@@ -139,10 +139,10 @@ function onDetail(event: MouseEvent): void {
 
       <div v-if="description && actions" class="vis-alert__actions vis-alert__actions--stacked">
         <slot name="actions">
-          <VisButton variant="link-grey" size="md" class="vis-alert__action" @click="onIgnore">
+          <VisButton variant="link-grey" size="sm" class="vis-alert__action" @click="onIgnore">
             {{ ignoreLabel }}
           </VisButton>
-          <VisButton variant="link-color" size="md" class="vis-alert__action" @click="onDetail">
+          <VisButton variant="link-color" size="sm" class="vis-alert__action" @click="onDetail">
             {{ detailLabel }}
           </VisButton>
         </slot>
@@ -151,10 +151,10 @@ function onDetail(event: MouseEvent): void {
 
     <div v-if="!description && actions" class="vis-alert__actions">
       <slot name="actions">
-        <VisButton variant="link-grey" size="md" class="vis-alert__action" @click="onIgnore">
+        <VisButton variant="link-grey" size="sm" class="vis-alert__action" @click="onIgnore">
           {{ ignoreLabel }}
         </VisButton>
-        <VisButton variant="link-color" size="md" class="vis-alert__action" @click="onDetail">
+        <VisButton variant="link-color" size="sm" class="vis-alert__action" @click="onDetail">
           {{ detailLabel }}
         </VisButton>
       </slot>
@@ -163,7 +163,7 @@ function onDetail(event: MouseEvent): void {
     <slot v-if="closeable" name="close">
       <VisButton
         variant="text"
-        size="md"
+        size="sm"
         icon-only
         icon-name="x-close"
         label="关闭提示"
@@ -178,14 +178,15 @@ function onDetail(event: MouseEvent): void {
 <style scoped>
 .vis-alert {
   box-sizing: border-box;
+  position: relative;
   inline-size: 100%;
   max-inline-size: 690px;
   min-block-size: 52px;
   border: 1px solid var(--vis-alert-border);
-  border-radius: var(--radius-md);
-  padding: 15px var(--space-16);
+  border-radius: var(--radius-sm);
+  padding: var(--space-16);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-8);
   color: var(--vis-alert-title);
   background: var(--vis-alert-bg);
@@ -196,9 +197,8 @@ function onDetail(event: MouseEvent): void {
     color var(--duration-fast) var(--ease-standard);
 }
 
-.vis-alert.has-description {
-  min-block-size: 78px;
-  align-items: flex-start;
+.vis-alert.is-closeable {
+  padding-inline-end: 44px;
 }
 
 .vis-alert__icon-wrap {
@@ -209,11 +209,6 @@ function onDetail(event: MouseEvent): void {
   justify-content: center;
   color: var(--vis-alert-icon);
   flex: 0 0 auto;
-}
-
-.vis-alert.has-description .vis-alert__icon-wrap {
-  inline-size: 22px;
-  block-size: 22px;
 }
 
 .vis-alert__content {
@@ -244,9 +239,9 @@ function onDetail(event: MouseEvent): void {
 
 .vis-alert.has-description .vis-alert__title {
   color: var(--vis-alert-title);
-  font-size: var(--font-text-lg-size);
-  font-weight: 500;
-  line-height: var(--font-text-lg-line-height);
+  font-size: var(--font-text-md-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-text-md-line-height);
 }
 
 .vis-alert__description {
@@ -272,6 +267,17 @@ function onDetail(event: MouseEvent): void {
 .vis-alert__action,
 .vis-alert__close {
   flex: 0 0 auto;
+}
+
+.vis-alert__close {
+  position: absolute;
+  top: 14px;
+  right: 12px;
+}
+
+.vis-alert.has-description .vis-alert__close {
+  top: 11px;
+  right: 11px;
 }
 
 @media (max-width: 640px) {

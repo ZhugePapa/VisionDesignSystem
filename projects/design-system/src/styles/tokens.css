@@ -18,9 +18,9 @@
     ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Monaco, Consolas,
     'Liberation Mono', 'Courier New', monospace;
   --font-text-sm-size: 12px;
-  --font-text-sm-line-height: 20px;
+  --font-text-sm-line-height: 18px;
   --font-text-md-size: 14px;
-  --font-text-md-line-height: 22px;
+  --font-text-md-line-height: 20px;
   --font-text-lg-size: 16px;
   --font-text-lg-line-height: 24px;
   --font-heading-h6-size: 16px;
@@ -44,9 +44,9 @@
   --font-data-display-xxxl-size: 40px;
   --font-data-display-xxxl-line-height: 64px;
   --font-code-sm-size: 12px;
-  --font-code-sm-line-height: 20px;
+  --font-code-sm-line-height: 18px;
   --font-code-md-size: 14px;
-  --font-code-md-line-height: 22px;
+  --font-code-md-line-height: 20px;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
